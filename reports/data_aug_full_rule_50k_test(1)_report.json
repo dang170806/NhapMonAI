@@ -1,0 +1,150 @@
+{
+    "file_name": "data_aug_full_rule_50k_test(1).csv",
+    "rows": 10000,
+    "columns": 23,
+    "column_names": [
+        "﻿Nhiệt độ nước biển",
+        "pH",
+        "DO",
+        "Độ mặn",
+        "Độ trong",
+        "TSS",
+        "CN-",
+        "Coliform",
+        "As",
+        "Hg",
+        "Pb",
+        "Cd",
+        "Cu",
+        "Zn",
+        "Cr",
+        "Độ kiềm",
+        "H2S",
+        "Nhiệt độ không khí",
+        "BOD5",
+        "COD",
+        "NH3",
+        "score_overall",
+        "label3"
+    ],
+    "dtypes": {
+        "﻿Nhiệt độ nước biển": "float64",
+        "pH": "float64",
+        "DO": "float64",
+        "Độ mặn": "float64",
+        "Độ trong": "float64",
+        "TSS": "float64",
+        "CN-": "float64",
+        "Coliform": "float64",
+        "As": "float64",
+        "Hg": "float64",
+        "Pb": "float64",
+        "Cd": "float64",
+        "Cu": "float64",
+        "Zn": "float64",
+        "Cr": "float64",
+        "Độ kiềm": "float64",
+        "H2S": "float64",
+        "Nhiệt độ không khí": "float64",
+        "BOD5": "float64",
+        "COD": "float64",
+        "NH3": "float64",
+        "score_overall": "float64",
+        "label3": "str"
+    },
+    "missing": {
+        "﻿Nhiệt độ nước biển": {
+            "count": 0,
+            "percent": 0.0
+        },
+        "pH": {
+            "count": 0,
+            "percent": 0.0
+        },
+        "DO": {
+            "count": 0,
+            "percent": 0.0
+        },
+        "Độ mặn": {
+            "count": 0,
+            "percent": 0.0
+        },
+        "Độ trong": {
+            "count": 0,
+            "percent": 0.0
+        },
+        "TSS": {
+            "count": 0,
+            "percent": 0.0
+        },
+        "CN-": {
+            "count": 0,
+            "percent": 0.0
+        },
+        "Coliform": {
+            "count": 0,
+            "percent": 0.0
+        },
+        "As": {
+            "count": 0,
+            "percent": 0.0
+        },
+        "Hg": {
+            "count": 0,
+            "percent": 0.0
+        },
+        "Pb": {
+            "count": 0,
+            "percent": 0.0
+        },
+        "Cd": {
+            "count": 0,
+            "percent": 0.0
+        },
+        "Cu": {
+            "count": 0,
+            "percent": 0.0
+        },
+        "Zn": {
+            "count": 0,
+            "percent": 0.0
+        },
+        "Cr": {
+            "count": 0,
+            "percent": 0.0
+        },
+        "Độ kiềm": {
+            "count": 0,
+            "percent": 0.0
+        },
+        "H2S": {
+            "count": 0,
+            "percent": 0.0
+        },
+        "Nhiệt độ không khí": {
+            "count": 0,
+            "percent": 0.0
+        },
+        "BOD5": {
+            "count": 0,
+            "percent": 0.0
+        },
+        "COD": {
+            "count": 0,
+            "percent": 0.0
+        },
+        "NH3": {
+            "count": 0,
+            "percent": 0.0
+        },
+        "score_overall": {
+            "count": 0,
+            "percent": 0.0
+        },
+        "label3": {
+            "count": 0,
+            "percent": 0.0
+        }
+    },
+    "duplicate_rows": 0
+}

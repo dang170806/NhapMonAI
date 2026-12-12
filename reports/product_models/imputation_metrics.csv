@@ -1,0 +1,7 @@
+﻿Species,Target,Input_Sensors,Train_Rows,Test_Rows,MAE,RMSE,R2,Median_Baseline_MAE,Median_Baseline_RMSE,Beats_Median_Baseline_MAE,Dataset_Provenance
+oyster,TSS,Nhiệt độ nước biển;pH;DO;Độ mặn,40000,10000,49.90613133288997,71.87346275910137,0.18120658928114808,50.788836632346595,87.27599063970962,True,rule-based augmented dataset; artificial missing evaluation
+oyster,NH3,Nhiệt độ nước biển;pH;DO;Độ mặn,40000,10000,0.056927948124442115,0.08092389405290974,0.36013093997246615,0.07625960585283977,0.10455222732693205,True,rule-based augmented dataset; artificial missing evaluation
+oyster,BOD5,Nhiệt độ nước biển;pH;DO;Độ mặn,40000,10000,29.516144093873184,41.855487926981965,0.27384249225693524,36.19617284744836,51.18456230447042,True,rule-based augmented dataset; artificial missing evaluation
+cobia,Tổng chất rắn lơ lửng (TSS),Độ mặn;pH;Nhiệt độ nước biển;DO,40000,10000,19.83416676117981,28.00870477519578,0.3127636531102198,24.328777182075058,37.39667278166936,True,rule-based augmented dataset; artificial missing evaluation
+cobia,Amoni (NH4+),Độ mặn;pH;Nhiệt độ nước biển;DO,40000,10000,0.11377183477217018,0.1656907867833938,0.2805797236760438,0.13194048513001017,0.2162040233568223,True,rule-based augmented dataset; artificial missing evaluation
+cobia,Phosphat (PO43- tính theo P),Độ mặn;pH;Nhiệt độ nước biển;DO,40000,10000,0.1736474055197437,0.2574698561860229,0.23224568156783743,0.1828244241887827,0.330425287783226,True,rule-based augmented dataset; artificial missing evaluation

@@ -1,0 +1,147 @@
+{
+  "model_version": "hk_monthly_naive_v1",
+  "aggregation": "monthly median per station",
+  "training_selection_period": "expanding historical observations through origin; method selected on 2018-2020 rolling origins",
+  "final_test_origins": "2021-01 through 2024-09, horizons 1-3 months",
+  "features": [
+    "Temperature (°C)",
+    "pH",
+    "Dissolved Oxygen (mg/L)",
+    "Salinity (psu)",
+    "Unionised Ammonia (mg/L)",
+    "Suspended Solids (mg/L)"
+  ],
+  "selections": [
+    {
+      "feature": "Temperature (°C)",
+      "horizon_months": 1,
+      "selected_method": "seasonal_naive",
+      "validation_mae": 1.5357799852832965,
+      "validation_rmse": 1.9950137899460887
+    },
+    {
+      "feature": "Temperature (°C)",
+      "horizon_months": 2,
+      "selected_method": "seasonal_naive",
+      "validation_mae": 1.5678072111846948,
+      "validation_rmse": 2.0457695181191933
+    },
+    {
+      "feature": "Temperature (°C)",
+      "horizon_months": 3,
+      "selected_method": "seasonal_naive",
+      "validation_mae": 1.623804267844003,
+      "validation_rmse": 2.1079320395695182
+    },
+    {
+      "feature": "pH",
+      "horizon_months": 1,
+      "selected_method": "last_value",
+      "validation_mae": 0.21123988226637225,
+      "validation_rmse": 0.29126825516693566
+    },
+    {
+      "feature": "pH",
+      "horizon_months": 2,
+      "selected_method": "seasonal_naive",
+      "validation_mae": 0.22385945548197198,
+      "validation_rmse": 0.2883547376863034
+    },
+    {
+      "feature": "pH",
+      "horizon_months": 3,
+      "selected_method": "seasonal_naive",
+      "validation_mae": 0.22218543046357606,
+      "validation_rmse": 0.28625618745541925
+    },
+    {
+      "feature": "Dissolved Oxygen (mg/L)",
+      "horizon_months": 1,
+      "selected_method": "seasonal_naive",
+      "validation_mae": 0.8922369389256806,
+      "validation_rmse": 1.225386064917578
+    },
+    {
+      "feature": "Dissolved Oxygen (mg/L)",
+      "horizon_months": 2,
+      "selected_method": "seasonal_naive",
+      "validation_mae": 0.9087932303164091,
+      "validation_rmse": 1.237981961802491
+    },
+    {
+      "feature": "Dissolved Oxygen (mg/L)",
+      "horizon_months": 3,
+      "selected_method": "seasonal_naive",
+      "validation_mae": 0.9268579838116261,
+      "validation_rmse": 1.252010157070188
+    },
+    {
+      "feature": "Salinity (psu)",
+      "horizon_months": 1,
+      "selected_method": "seasonal_naive",
+      "validation_mae": 1.5317328918322295,
+      "validation_rmse": 2.59665492775488
+    },
+    {
+      "feature": "Salinity (psu)",
+      "horizon_months": 2,
+      "selected_method": "seasonal_naive",
+      "validation_mae": 1.5265084621044884,
+      "validation_rmse": 2.6102988066869504
+    },
+    {
+      "feature": "Salinity (psu)",
+      "horizon_months": 3,
+      "selected_method": "seasonal_naive",
+      "validation_mae": 1.5253863134657837,
+      "validation_rmse": 2.6050783172486898
+    },
+    {
+      "feature": "Unionised Ammonia (mg/L)",
+      "horizon_months": 1,
+      "selected_method": "last_value",
+      "validation_mae": 0.0017948859455481974,
+      "validation_rmse": 0.0031346117818337395
+    },
+    {
+      "feature": "Unionised Ammonia (mg/L)",
+      "horizon_months": 2,
+      "selected_method": "seasonal_naive",
+      "validation_mae": 0.0018159492273730686,
+      "validation_rmse": 0.0033902460671578582
+    },
+    {
+      "feature": "Unionised Ammonia (mg/L)",
+      "horizon_months": 3,
+      "selected_method": "seasonal_naive",
+      "validation_mae": 0.0018067512877115526,
+      "validation_rmse": 0.003381308319705044
+    },
+    {
+      "feature": "Suspended Solids (mg/L)",
+      "horizon_months": 1,
+      "selected_method": "seasonal_naive",
+      "validation_mae": 4.861525018395879,
+      "validation_rmse": 9.417946212564964
+    },
+    {
+      "feature": "Suspended Solids (mg/L)",
+      "horizon_months": 2,
+      "selected_method": "seasonal_naive",
+      "validation_mae": 4.926683222958058,
+      "validation_rmse": 9.481822839411409
+    },
+    {
+      "feature": "Suspended Solids (mg/L)",
+      "horizon_months": 3,
+      "selected_method": "seasonal_naive",
+      "validation_mae": 4.970299852832966,
+      "validation_rmse": 9.605209710256124
+    }
+  ],
+  "limitations": [
+    "Historical monitoring data are irregular; monthly medians are used and missing months are not fabricated.",
+    "No prediction intervals are available.",
+    "Validation and test use the observed HK station network and do not establish performance at unseen stations."
+  ]
+}

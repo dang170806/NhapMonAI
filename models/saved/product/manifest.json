@@ -1,0 +1,764 @@
+{
+  "oyster": {
+    "model_id": "oyster_histgradient_v1",
+    "species": "oyster",
+    "task": "classification",
+    "artifact": "models/saved/product/oyster_histgradient_v1.joblib",
+    "features": [
+      "Nhiệt độ nước biển",
+      "pH",
+      "DO",
+      "Độ mặn",
+      "Độ trong",
+      "TSS",
+      "CN-",
+      "Coliform",
+      "As",
+      "Hg",
+      "Pb",
+      "Cd",
+      "Cu",
+      "Zn",
+      "Cr",
+      "Độ kiềm",
+      "H2S",
+      "Nhiệt độ không khí",
+      "BOD5",
+      "COD",
+      "NH3"
+    ],
+    "feature_ranges": {
+      "Nhiệt độ nước biển": {
+        "min": 20.0,
+        "max": 29.99992048539566
+      },
+      "pH": {
+        "min": 6.000076824390358,
+        "max": 9.499733620507566
+      },
+      "DO": {
+        "min": 3.000421901595588,
+        "max": 7.9998874640441535
+      },
+      "Độ mặn": {
+        "min": 10.0,
+        "max": 30.0
+      },
+      "Độ trong": {
+        "min": 0.001360714,
+        "max": 199.98216607199785
+      },
+      "TSS": {
+        "min": 0.011375729,
+        "max": 299.9985887276337
+      },
+      "CN-": {
+        "min": 4.368312859661963e-07,
+        "max": 0.049997359
+      },
+      "Coliform": {
+        "min": 0.010626094,
+        "max": 4999.501238697238
+      },
+      "As": {
+        "min": 1.6346858665961216e-06,
+        "max": 0.079994553
+      },
+      "Hg": {
+        "min": 3.61573970342234e-08,
+        "max": 0.001999954
+      },
+      "Pb": {
+        "min": -0.000446525,
+        "max": 0.199999757
+      },
+      "Cd": {
+        "min": 1.0938367670573328e-06,
+        "max": 0.014999462
+      },
+      "Cu": {
+        "min": 2.5030233342179854e-07,
+        "max": 0.079983051
+      },
+      "Zn": {
+        "min": 5.035367311555566e-06,
+        "max": 0.399998386
+      },
+      "Cr": {
+        "min": 8.254010627103919e-06,
+        "max": 0.3999893404937154
+      },
+      "Độ kiềm": {
+        "min": 20.00375382802044,
+        "max": 259.9822631753692
+      },
+      "H2S": {
+        "min": 1.3228580068799132e-05,
+        "max": 0.2999892448577829
+      },
+      "Nhiệt độ không khí": {
+        "min": 6.936281219550406,
+        "max": 39.99874946267984
+      },
+      "BOD5": {
+        "min": 0.003935934,
+        "max": 179.99225309263613
+      },
+      "COD": {
+        "min": 0.030746984,
+        "max": 349.9760854845814
+      },
+      "NH3": {
+        "min": -0.015737586,
+        "max": 0.3499923392325029
+      }
+    },
+    "labels": [
+      "Phù hợp",
+      "Rất không phù hợp",
+      "Rất phù hợp"
+    ],
+    "training_rows": 40000,
+    "evaluation_rows": 10000,
+    "dataset_train": "data/raw/oyster/data_aug_full_rule_50k_train.csv",
+    "dataset_test": "data/raw/oyster/data_aug_full_rule_50k_test(1).csv",
+    "provenance": "rule-based augmented dataset; not field sensor validation",
+    "metrics": {
+      "Species": "oyster",
+      "Model_ID": "oyster_histgradient_v1",
+      "Train_Rows": 40000,
+      "Test_Rows": 10000,
+      "Features": 21,
+      "Accuracy": 0.9992,
+      "Macro_F1": 0.999194190428736,
+      "Weighted_F1": 0.9991999526558139,
+      "Balanced_Accuracy": 0.9991911764705882,
+      "Mean_Max_Class_Probability": 0.9984831694006571,
+      "Dataset_Provenance": "rule-based augmented dataset; not field sensor validation"
+    },
+    "parameters": {
+      "categorical_features": "from_dtype",
+      "class_weight": null,
+      "early_stopping": "auto",
+      "interaction_cst": null,
+      "l2_regularization": 1.0,
+      "learning_rate": 0.08,
+      "loss": "log_loss",
+      "max_bins": 255,
+      "max_depth": null,
+      "max_features": 1.0,
+      "max_iter": 200,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "monotonic_cst": null,
+      "n_iter_no_change": 10,
+      "random_state": 42,
+      "scoring": "loss",
+      "tol": 1e-07,
+      "validation_fraction": 0.1,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "oyster_impute_1_v1": {
+      "model_id": "oyster_impute_1_v1",
+      "task": "regression_imputation",
+      "target": "TSS",
+      "features": [
+        "Nhiệt độ nước biển",
+        "pH",
+        "DO",
+        "Độ mặn"
+      ],
+      "sensor_ranges": {
+        "Nhiệt độ nước biển": {
+          "min": 20.0,
+          "max": 29.99992048539566
+        },
+        "pH": {
+          "min": 6.000076824390358,
+          "max": 9.499733620507566
+        },
+        "DO": {
+          "min": 3.000421901595588,
+          "max": 7.9998874640441535
+        },
+        "Độ mặn": {
+          "min": 10.0,
+          "max": 30.0
+        }
+      },
+      "training_target_min": 0.011375729,
+      "training_target_max": 299.9985887276337,
+      "artifact": "models/saved/product/oyster_impute_1_v1.joblib",
+      "train_rows": 40000,
+      "test_rows": 10000,
+      "metrics": {
+        "Species": "oyster",
+        "Target": "TSS",
+        "Input_Sensors": "Nhiệt độ nước biển;pH;DO;Độ mặn",
+        "Train_Rows": 40000,
+        "Test_Rows": 10000,
+        "MAE": 49.90613133288997,
+        "RMSE": 71.87346275910137,
+        "R2": 0.18120658928114808,
+        "Median_Baseline_MAE": 50.788836632346595,
+        "Median_Baseline_RMSE": 87.27599063970962,
+        "Beats_Median_Baseline_MAE": true,
+        "Dataset_Provenance": "rule-based augmented dataset; artificial missing evaluation"
+      },
+      "provenance": "rule-based augmented dataset; artificial missing evaluation"
+    },
+    "oyster_impute_2_v1": {
+      "model_id": "oyster_impute_2_v1",
+      "task": "regression_imputation",
+      "target": "NH3",
+      "features": [
+        "Nhiệt độ nước biển",
+        "pH",
+        "DO",
+        "Độ mặn"
+      ],
+      "sensor_ranges": {
+        "Nhiệt độ nước biển": {
+          "min": 20.0,
+          "max": 29.99992048539566
+        },
+        "pH": {
+          "min": 6.000076824390358,
+          "max": 9.499733620507566
+        },
+        "DO": {
+          "min": 3.000421901595588,
+          "max": 7.9998874640441535
+        },
+        "Độ mặn": {
+          "min": 10.0,
+          "max": 30.0
+        }
+      },
+      "training_target_min": -0.015737586,
+      "training_target_max": 0.3499923392325029,
+      "artifact": "models/saved/product/oyster_impute_2_v1.joblib",
+      "train_rows": 40000,
+      "test_rows": 10000,
+      "metrics": {
+        "Species": "oyster",
+        "Target": "NH3",
+        "Input_Sensors": "Nhiệt độ nước biển;pH;DO;Độ mặn",
+        "Train_Rows": 40000,
+        "Test_Rows": 10000,
+        "MAE": 0.056927948124442115,
+        "RMSE": 0.08092389405290974,
+        "R2": 0.36013093997246615,
+        "Median_Baseline_MAE": 0.07625960585283977,
+        "Median_Baseline_RMSE": 0.10455222732693205,
+        "Beats_Median_Baseline_MAE": true,
+        "Dataset_Provenance": "rule-based augmented dataset; artificial missing evaluation"
+      },
+      "provenance": "rule-based augmented dataset; artificial missing evaluation"
+    },
+    "oyster_impute_3_v1": {
+      "model_id": "oyster_impute_3_v1",
+      "task": "regression_imputation",
+      "target": "BOD5",
+      "features": [
+        "Nhiệt độ nước biển",
+        "pH",
+        "DO",
+        "Độ mặn"
+      ],
+      "sensor_ranges": {
+        "Nhiệt độ nước biển": {
+          "min": 20.0,
+          "max": 29.99992048539566
+        },
+        "pH": {
+          "min": 6.000076824390358,
+          "max": 9.499733620507566
+        },
+        "DO": {
+          "min": 3.000421901595588,
+          "max": 7.9998874640441535
+        },
+        "Độ mặn": {
+          "min": 10.0,
+          "max": 30.0
+        }
+      },
+      "training_target_min": 0.003935934,
+      "training_target_max": 179.99225309263613,
+      "artifact": "models/saved/product/oyster_impute_3_v1.joblib",
+      "train_rows": 40000,
+      "test_rows": 10000,
+      "metrics": {
+        "Species": "oyster",
+        "Target": "BOD5",
+        "Input_Sensors": "Nhiệt độ nước biển;pH;DO;Độ mặn",
+        "Train_Rows": 40000,
+        "Test_Rows": 10000,
+        "MAE": 29.516144093873184,
+        "RMSE": 41.855487926981965,
+        "R2": 0.27384249225693524,
+        "Median_Baseline_MAE": 36.19617284744836,
+        "Median_Baseline_RMSE": 51.18456230447042,
+        "Beats_Median_Baseline_MAE": true,
+        "Dataset_Provenance": "rule-based augmented dataset; artificial missing evaluation"
+      },
+      "provenance": "rule-based augmented dataset; artificial missing evaluation"
+    },
+    "sensor_classifier": {
+      "model_id": "oyster_sensor_histgradient_v1",
+      "species": "oyster",
+      "task": "classification",
+      "mode": "sensor_only",
+      "artifact": "models/saved/product/oyster_sensor_histgradient_v1.joblib",
+      "features": [
+        "Nhiệt độ nước biển",
+        "pH",
+        "DO",
+        "Độ mặn"
+      ],
+      "feature_ranges": {
+        "Nhiệt độ nước biển": {
+          "min": 20.0,
+          "max": 29.99992048539566
+        },
+        "pH": {
+          "min": 6.000076824390358,
+          "max": 9.499733620507566
+        },
+        "DO": {
+          "min": 3.000421901595588,
+          "max": 7.9998874640441535
+        },
+        "Độ mặn": {
+          "min": 10.0,
+          "max": 30.0
+        }
+      },
+      "labels": [
+        "Phù hợp",
+        "Rất không phù hợp",
+        "Rất phù hợp"
+      ],
+      "training_rows": 40000,
+      "evaluation_rows": 10000,
+      "dataset_train": "data/raw/oyster/data_aug_full_rule_50k_train.csv",
+      "dataset_test": "data/raw/oyster/data_aug_full_rule_50k_test(1).csv",
+      "provenance": "rule-based augmented dataset; sensor-only benchmark; not field validation",
+      "metrics": {
+        "Species": "oyster",
+        "Model_ID": "oyster_sensor_histgradient_v1",
+        "Input_Mode": "sensor_only",
+        "Train_Rows": 40000,
+        "Test_Rows": 10000,
+        "Features": 4,
+        "Accuracy": 0.7574,
+        "Macro_F1": 0.7595638405685309,
+        "Weighted_F1": 0.7569507132348237,
+        "Balanced_Accuracy": 0.7593933823529412,
+        "Mean_Max_Class_Probability": 0.7632222882977246,
+        "Dataset_Provenance": "rule-based augmented dataset; sensor-only benchmark; not field validation"
+      },
+      "parameters": {
+        "categorical_features": "from_dtype",
+        "class_weight": null,
+        "early_stopping": "auto",
+        "interaction_cst": null,
+        "l2_regularization": 1.0,
+        "learning_rate": 0.08,
+        "loss": "log_loss",
+        "max_bins": 255,
+        "max_depth": null,
+        "max_features": 1.0,
+        "max_iter": 200,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 20,
+        "monotonic_cst": null,
+        "n_iter_no_change": 10,
+        "random_state": 42,
+        "scoring": "loss",
+        "tol": 1e-07,
+        "validation_fraction": 0.1,
+        "verbose": 0,
+        "warm_start": false
+      }
+    }
+  },
+  "cobia": {
+    "model_id": "cobia_histgradient_v1",
+    "species": "cobia",
+    "task": "classification",
+    "artifact": "models/saved/product/cobia_histgradient_v1.joblib",
+    "features": [
+      "Độ mặn",
+      "pH",
+      "Nhiệt độ nước biển",
+      "DO",
+      "Tổng chất rắn lơ lửng (TSS)",
+      "Amoni (NH4+)",
+      "Phosphat (PO43- tính theo P)",
+      "Florua (F-)",
+      "Xianua (CN-)",
+      "Asen (As)",
+      "Cadimi (Cd)",
+      "Chì (Pb)",
+      "Crom VI (Cr6+)",
+      "Tổng Crom",
+      "Đồng (Cu)",
+      "Kẽm (Zn)",
+      "Mangan (Mn)",
+      "Sắt (Fe)",
+      "Tổng dầu mỡ khoáng"
+    ],
+    "feature_ranges": {
+      "Độ mặn": {
+        "min": 16.0,
+        "max": 38.0
+      },
+      "pH": {
+        "min": 6.8,
+        "max": 9.2
+      },
+      "Nhiệt độ nước biển": {
+        "min": 20.0,
+        "max": 34.0
+      },
+      "DO": {
+        "min": 4.0,
+        "max": 7.999998
+      },
+      "Tổng chất rắn lơ lửng (TSS)": {
+        "min": 0.0,
+        "max": 140.0
+      },
+      "Amoni (NH4+)": {
+        "min": 0.0,
+        "max": 0.84
+      },
+      "Phosphat (PO43- tính theo P)": {
+        "min": 0.0,
+        "max": 1.1998493981934977
+      },
+      "Florua (F-)": {
+        "min": 0.0,
+        "max": 4.0
+      },
+      "Xianua (CN-)": {
+        "min": 0.0,
+        "max": 0.05
+      },
+      "Asen (As)": {
+        "min": 0.0,
+        "max": 0.04
+      },
+      "Cadimi (Cd)": {
+        "min": 0.0,
+        "max": 0.04
+      },
+      "Chì (Pb)": {
+        "min": 0.0,
+        "max": 0.35
+      },
+      "Crom VI (Cr6+)": {
+        "min": 0.0,
+        "max": 0.15
+      },
+      "Tổng Crom": {
+        "min": 0.0,
+        "max": 0.7
+      },
+      "Đồng (Cu)": {
+        "min": 0.0,
+        "max": 1.2
+      },
+      "Kẽm (Zn)": {
+        "min": 0.0,
+        "max": 2.5
+      },
+      "Mangan (Mn)": {
+        "min": 0.0,
+        "max": 2.5
+      },
+      "Sắt (Fe)": {
+        "min": 0.0,
+        "max": 2.5
+      },
+      "Tổng dầu mỡ khoáng": {
+        "min": 0.0,
+        "max": 2.5
+      }
+    },
+    "labels": [
+      "Phù hợp",
+      "Rất không phù hợp",
+      "Rất phù hợp"
+    ],
+    "training_rows": 40000,
+    "evaluation_rows": 10000,
+    "dataset_train": "data/raw/cobia/data_aug_full_rule_50k_train(1).csv",
+    "dataset_test": "data/raw/cobia/data_aug_full_rule_50k_test(2).csv",
+    "provenance": "rule-based augmented dataset; not field sensor validation",
+    "metrics": {
+      "Species": "cobia",
+      "Model_ID": "cobia_histgradient_v1",
+      "Train_Rows": 40000,
+      "Test_Rows": 10000,
+      "Features": 19,
+      "Accuracy": 0.9998,
+      "Macro_F1": 0.9998039215516656,
+      "Weighted_F1": 0.9997999999826989,
+      "Balanced_Accuracy": 0.9998039215686275,
+      "Mean_Max_Class_Probability": 0.999684207470508,
+      "Dataset_Provenance": "rule-based augmented dataset; not field sensor validation"
+    },
+    "parameters": {
+      "categorical_features": "from_dtype",
+      "class_weight": null,
+      "early_stopping": "auto",
+      "interaction_cst": null,
+      "l2_regularization": 1.0,
+      "learning_rate": 0.08,
+      "loss": "log_loss",
+      "max_bins": 255,
+      "max_depth": null,
+      "max_features": 1.0,
+      "max_iter": 200,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "monotonic_cst": null,
+      "n_iter_no_change": 10,
+      "random_state": 42,
+      "scoring": "loss",
+      "tol": 1e-07,
+      "validation_fraction": 0.1,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "cobia_impute_1_v1": {
+      "model_id": "cobia_impute_1_v1",
+      "task": "regression_imputation",
+      "target": "Tổng chất rắn lơ lửng (TSS)",
+      "features": [
+        "Độ mặn",
+        "pH",
+        "Nhiệt độ nước biển",
+        "DO"
+      ],
+      "sensor_ranges": {
+        "Độ mặn": {
+          "min": 16.0,
+          "max": 38.0
+        },
+        "pH": {
+          "min": 6.8,
+          "max": 9.2
+        },
+        "Nhiệt độ nước biển": {
+          "min": 20.0,
+          "max": 34.0
+        },
+        "DO": {
+          "min": 4.0,
+          "max": 7.999998
+        }
+      },
+      "training_target_min": 0.0,
+      "training_target_max": 140.0,
+      "artifact": "models/saved/product/cobia_impute_1_v1.joblib",
+      "train_rows": 40000,
+      "test_rows": 10000,
+      "metrics": {
+        "Species": "cobia",
+        "Target": "Tổng chất rắn lơ lửng (TSS)",
+        "Input_Sensors": "Độ mặn;pH;Nhiệt độ nước biển;DO",
+        "Train_Rows": 40000,
+        "Test_Rows": 10000,
+        "MAE": 19.83416676117981,
+        "RMSE": 28.00870477519578,
+        "R2": 0.3127636531102198,
+        "Median_Baseline_MAE": 24.328777182075058,
+        "Median_Baseline_RMSE": 37.39667278166936,
+        "Beats_Median_Baseline_MAE": true,
+        "Dataset_Provenance": "rule-based augmented dataset; artificial missing evaluation"
+      },
+      "provenance": "rule-based augmented dataset; artificial missing evaluation"
+    },
+    "cobia_impute_2_v1": {
+      "model_id": "cobia_impute_2_v1",
+      "task": "regression_imputation",
+      "target": "Amoni (NH4+)",
+      "features": [
+        "Độ mặn",
+        "pH",
+        "Nhiệt độ nước biển",
+        "DO"
+      ],
+      "sensor_ranges": {
+        "Độ mặn": {
+          "min": 16.0,
+          "max": 38.0
+        },
+        "pH": {
+          "min": 6.8,
+          "max": 9.2
+        },
+        "Nhiệt độ nước biển": {
+          "min": 20.0,
+          "max": 34.0
+        },
+        "DO": {
+          "min": 4.0,
+          "max": 7.999998
+        }
+      },
+      "training_target_min": 0.0,
+      "training_target_max": 0.84,
+      "artifact": "models/saved/product/cobia_impute_2_v1.joblib",
+      "train_rows": 40000,
+      "test_rows": 10000,
+      "metrics": {
+        "Species": "cobia",
+        "Target": "Amoni (NH4+)",
+        "Input_Sensors": "Độ mặn;pH;Nhiệt độ nước biển;DO",
+        "Train_Rows": 40000,
+        "Test_Rows": 10000,
+        "MAE": 0.11377183477217018,
+        "RMSE": 0.1656907867833938,
+        "R2": 0.2805797236760438,
+        "Median_Baseline_MAE": 0.13194048513001017,
+        "Median_Baseline_RMSE": 0.2162040233568223,
+        "Beats_Median_Baseline_MAE": true,
+        "Dataset_Provenance": "rule-based augmented dataset; artificial missing evaluation"
+      },
+      "provenance": "rule-based augmented dataset; artificial missing evaluation"
+    },
+    "cobia_impute_3_v1": {
+      "model_id": "cobia_impute_3_v1",
+      "task": "regression_imputation",
+      "target": "Phosphat (PO43- tính theo P)",
+      "features": [
+        "Độ mặn",
+        "pH",
+        "Nhiệt độ nước biển",
+        "DO"
+      ],
+      "sensor_ranges": {
+        "Độ mặn": {
+          "min": 16.0,
+          "max": 38.0
+        },
+        "pH": {
+          "min": 6.8,
+          "max": 9.2
+        },
+        "Nhiệt độ nước biển": {
+          "min": 20.0,
+          "max": 34.0
+        },
+        "DO": {
+          "min": 4.0,
+          "max": 7.999998
+        }
+      },
+      "training_target_min": 0.0,
+      "training_target_max": 1.1998493981934977,
+      "artifact": "models/saved/product/cobia_impute_3_v1.joblib",
+      "train_rows": 40000,
+      "test_rows": 10000,
+      "metrics": {
+        "Species": "cobia",
+        "Target": "Phosphat (PO43- tính theo P)",
+        "Input_Sensors": "Độ mặn;pH;Nhiệt độ nước biển;DO",
+        "Train_Rows": 40000,
+        "Test_Rows": 10000,
+        "MAE": 0.1736474055197437,
+        "RMSE": 0.2574698561860229,
+        "R2": 0.23224568156783743,
+        "Median_Baseline_MAE": 0.1828244241887827,
+        "Median_Baseline_RMSE": 0.330425287783226,
+        "Beats_Median_Baseline_MAE": true,
+        "Dataset_Provenance": "rule-based augmented dataset; artificial missing evaluation"
+      },
+      "provenance": "rule-based augmented dataset; artificial missing evaluation"
+    },
+    "sensor_classifier": {
+      "model_id": "cobia_sensor_histgradient_v1",
+      "species": "cobia",
+      "task": "classification",
+      "mode": "sensor_only",
+      "artifact": "models/saved/product/cobia_sensor_histgradient_v1.joblib",
+      "features": [
+        "Độ mặn",
+        "pH",
+        "Nhiệt độ nước biển",
+        "DO"
+      ],
+      "feature_ranges": {
+        "Độ mặn": {
+          "min": 16.0,
+          "max": 38.0
+        },
+        "pH": {
+          "min": 6.8,
+          "max": 9.2
+        },
+        "Nhiệt độ nước biển": {
+          "min": 20.0,
+          "max": 34.0
+        },
+        "DO": {
+          "min": 4.0,
+          "max": 7.999998
+        }
+      },
+      "labels": [
+        "Phù hợp",
+        "Rất không phù hợp",
+        "Rất phù hợp"
+      ],
+      "training_rows": 40000,
+      "evaluation_rows": 10000,
+      "dataset_train": "data/raw/cobia/data_aug_full_rule_50k_train(1).csv",
+      "dataset_test": "data/raw/cobia/data_aug_full_rule_50k_test(2).csv",
+      "provenance": "rule-based augmented dataset; sensor-only benchmark; not field validation",
+      "metrics": {
+        "Species": "cobia",
+        "Model_ID": "cobia_sensor_histgradient_v1",
+        "Input_Mode": "sensor_only",
+        "Train_Rows": 40000,
+        "Test_Rows": 10000,
+        "Features": 4,
+        "Accuracy": 0.7536,
+        "Macro_F1": 0.7509695389368426,
+        "Weighted_F1": 0.750298485172676,
+        "Balanced_Accuracy": 0.7550980392156862,
+        "Mean_Max_Class_Probability": 0.7354412452800895,
+        "Dataset_Provenance": "rule-based augmented dataset; sensor-only benchmark; not field validation"
+      },
+      "parameters": {
+        "categorical_features": "from_dtype",
+        "class_weight": null,
+        "early_stopping": "auto",
+        "interaction_cst": null,
+        "l2_regularization": 1.0,
+        "learning_rate": 0.08,
+        "loss": "log_loss",
+        "max_bins": 255,
+        "max_depth": null,
+        "max_features": 1.0,
+        "max_iter": 200,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 20,
+        "monotonic_cst": null,
+        "n_iter_no_change": 10,
+        "random_state": 42,
+        "scoring": "loss",
+        "tol": 1e-07,
+        "validation_fraction": 0.1,
+        "verbose": 0,
+        "warm_start": false
+      }
+    }
+  }
+}

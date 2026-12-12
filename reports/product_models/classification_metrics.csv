@@ -1,0 +1,3 @@
+﻿Species,Model_ID,Train_Rows,Test_Rows,Features,Accuracy,Macro_F1,Weighted_F1,Balanced_Accuracy,Mean_Max_Class_Probability,Dataset_Provenance
+oyster,oyster_histgradient_v1,40000,10000,21,0.9992,0.999194190428736,0.9991999526558139,0.9991911764705882,0.9984831694006571,rule-based augmented dataset; not field sensor validation
+cobia,cobia_histgradient_v1,40000,10000,19,0.9998,0.9998039215516656,0.9997999999826989,0.9998039215686275,0.999684207470508,rule-based augmented dataset; not field sensor validation

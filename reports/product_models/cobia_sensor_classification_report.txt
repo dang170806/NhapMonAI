@@ -1,0 +1,9 @@
+                   precision    recall  f1-score   support
+
+          Phù hợp       0.72      0.61      0.66      3400
+Rất không phù hợp       0.79      0.82      0.81      3400
+      Rất phù hợp       0.74      0.83      0.78      3200
+
+         accuracy                           0.75     10000
+        macro avg       0.75      0.76      0.75     10000
+     weighted avg       0.75      0.75      0.75     10000

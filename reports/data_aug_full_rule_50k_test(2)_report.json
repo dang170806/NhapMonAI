@@ -1,0 +1,138 @@
+{
+    "file_name": "data_aug_full_rule_50k_test(2).csv",
+    "rows": 10000,
+    "columns": 21,
+    "column_names": [
+        "﻿Độ mặn",
+        "pH",
+        "Nhiệt độ nước biển",
+        "DO",
+        "Tổng chất rắn lơ lửng (TSS)",
+        "Amoni (NH4+)",
+        "Phosphat (PO43- tính theo P)",
+        "Florua (F-)",
+        "Xianua (CN-)",
+        "Asen (As)",
+        "Cadimi (Cd)",
+        "Chì (Pb)",
+        "Crom VI (Cr6+)",
+        "Tổng Crom",
+        "Đồng (Cu)",
+        "Kẽm (Zn)",
+        "Mangan (Mn)",
+        "Sắt (Fe)",
+        "Tổng dầu mỡ khoáng",
+        "score_overall",
+        "label3"
+    ],
+    "dtypes": {
+        "﻿Độ mặn": "float64",
+        "pH": "float64",
+        "Nhiệt độ nước biển": "float64",
+        "DO": "float64",
+        "Tổng chất rắn lơ lửng (TSS)": "float64",
+        "Amoni (NH4+)": "float64",
+        "Phosphat (PO43- tính theo P)": "float64",
+        "Florua (F-)": "float64",
+        "Xianua (CN-)": "float64",
+        "Asen (As)": "float64",
+        "Cadimi (Cd)": "float64",
+        "Chì (Pb)": "float64",
+        "Crom VI (Cr6+)": "float64",
+        "Tổng Crom": "float64",
+        "Đồng (Cu)": "float64",
+        "Kẽm (Zn)": "float64",
+        "Mangan (Mn)": "float64",
+        "Sắt (Fe)": "float64",
+        "Tổng dầu mỡ khoáng": "float64",
+        "score_overall": "float64",
+        "label3": "str"
+    },
+    "missing": {
+        "﻿Độ mặn": {
+            "count": 0,
+            "percent": 0.0
+        },
+        "pH": {
+            "count": 0,
+            "percent": 0.0
+        },
+        "Nhiệt độ nước biển": {
+            "count": 0,
+            "percent": 0.0
+        },
+        "DO": {
+            "count": 0,
+            "percent": 0.0
+        },
+        "Tổng chất rắn lơ lửng (TSS)": {
+            "count": 0,
+            "percent": 0.0
+        },
+        "Amoni (NH4+)": {
+            "count": 0,
+            "percent": 0.0
+        },
+        "Phosphat (PO43- tính theo P)": {
+            "count": 0,
+            "percent": 0.0
+        },
+        "Florua (F-)": {
+            "count": 0,
+            "percent": 0.0
+        },
+        "Xianua (CN-)": {
+            "count": 0,
+            "percent": 0.0
+        },
+        "Asen (As)": {
+            "count": 0,
+            "percent": 0.0
+        },
+        "Cadimi (Cd)": {
+            "count": 0,
+            "percent": 0.0
+        },
+        "Chì (Pb)": {
+            "count": 0,
+            "percent": 0.0
+        },
+        "Crom VI (Cr6+)": {
+            "count": 0,
+            "percent": 0.0
+        },
+        "Tổng Crom": {
+            "count": 0,
+            "percent": 0.0
+        },
+        "Đồng (Cu)": {
+            "count": 0,
+            "percent": 0.0
+        },
+        "Kẽm (Zn)": {
+            "count": 0,
+            "percent": 0.0
+        },
+        "Mangan (Mn)": {
+            "count": 0,
+            "percent": 0.0
+        },
+        "Sắt (Fe)": {
+            "count": 0,
+            "percent": 0.0
+        },
+        "Tổng dầu mỡ khoáng": {
+            "count": 0,
+            "percent": 0.0
+        },
+        "score_overall": {
+            "count": 0,
+            "percent": 0.0
+        },
+        "label3": {
+            "count": 0,
+            "percent": 0.0
+        }
+    },
+    "duplicate_rows": 14
+}
