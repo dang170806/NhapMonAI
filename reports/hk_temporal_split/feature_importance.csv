@@ -1,12 +1,12 @@
-Feature,Importance,Model
-Temperature (°C),0.23466459301683795,random_forest_hk_temporal_split
-Secchi Disc Depth (M),0.16624609615352606,random_forest_hk_temporal_split
-Dissolved Oxygen (mg/L),0.14792547765502154,random_forest_hk_temporal_split
-Faecal Coliforms (cfu/100mL),0.12289274363334984,random_forest_hk_temporal_split
-Orthophosphate Phosphorus (mg/L),0.07655139747288078,random_forest_hk_temporal_split
-Salinity (psu),0.06100229959707577,random_forest_hk_temporal_split
-Suspended Solids (mg/L),0.05695861538809257,random_forest_hk_temporal_split
-5-day Biochemical Oxygen Demand (mg/L),0.039371633139958895,random_forest_hk_temporal_split
-pH,0.03927482757399123,random_forest_hk_temporal_split
-Unionised Ammonia (mg/L),0.038996462695673834,random_forest_hk_temporal_split
-Depth,0.0161158536735916,random_forest_hk_temporal_split
+﻿Feature,Importance,Model
+Temperature (°C),0.2096780248104363,random_forest_hk_temporal_split
+Secchi Disc Depth (M),0.15936144058011115,random_forest_hk_temporal_split
+Faecal Coliforms (cfu/100mL),0.12905089756306548,random_forest_hk_temporal_split
+Dissolved Oxygen (mg/L),0.12653248275841944,random_forest_hk_temporal_split
+Salinity (psu),0.07791059171281467,random_forest_hk_temporal_split
+Orthophosphate Phosphorus (mg/L),0.07636648692438022,random_forest_hk_temporal_split
+Suspended Solids (mg/L),0.06397831181594232,random_forest_hk_temporal_split
+5-day Biochemical Oxygen Demand (mg/L),0.0491486979496793,random_forest_hk_temporal_split
+Unionised Ammonia (mg/L),0.04397277406216224,random_forest_hk_temporal_split
+pH,0.04356939225848952,random_forest_hk_temporal_split
+Depth,0.020430899564499276,random_forest_hk_temporal_split

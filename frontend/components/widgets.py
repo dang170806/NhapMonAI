@@ -5,18 +5,20 @@ from __future__ import annotations
 import pygame
 
 
-BG = (7, 24, 36)
-SIDEBAR = (10, 34, 49)
-PANEL = (15, 47, 66)
-PANEL_ALT = (20, 57, 77)
-TEXT = (229, 244, 249)
-MUTED = (145, 181, 194)
-TEAL = (46, 207, 196)
-BLUE = (85, 166, 232)
-GREEN = (117, 214, 159)
-AMBER = (248, 192, 93)
-RED = (238, 116, 124)
-BORDER = (38, 85, 105)
+BG = (232, 242, 246)
+SIDEBAR = (255, 255, 255)
+PANEL = (255, 255, 255)
+PANEL_ALT = (244, 250, 252)
+TEXT = (18, 46, 62)
+MUTED = (70, 98, 112)
+TEAL = (14, 122, 118)
+BLUE = (30, 110, 180)
+GREEN = (18, 132, 86)
+AMBER = (156, 92, 12)
+RED = (176, 48, 62)
+BORDER = (188, 208, 216)
+INPUT = (255, 255, 255)
+NAV_ACTIVE = (220, 242, 240)
 
 
 def text(surface, value, x, y, font, color=TEXT, max_width=None, line_gap=5):
@@ -45,11 +47,12 @@ def panel(surface, rect, radius=16, fill=PANEL, border=BORDER):
 
 
 def button(surface, rect, label, font, active=False, enabled=True):
-    fill = TEAL if active else PANEL_ALT
+    fill = TEAL if active and enabled else INPUT
     if not enabled:
-        fill = (33, 57, 68)
+        fill = (226, 234, 238)
     pygame.draw.rect(surface, fill, rect, border_radius=10)
-    color = BG if active else (TEXT if enabled else MUTED)
+    pygame.draw.rect(surface, TEAL if active and enabled else BORDER, rect, width=1, border_radius=10)
+    color = (255, 255, 255) if active and enabled else (TEXT if enabled else MUTED)
     rendered = font.render(label, True, color)
     surface.blit(rendered, rendered.get_rect(center=rect.center))
 

@@ -43,7 +43,20 @@ class MonitoringRequest(SpeciesModeRequest):
 
 class ForecastRequest(StrictRequest):
     station: str = Field(min_length=1, max_length=200)
-    feature: str
+    feature: str | None = None
+    features: list[str] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def resolve_selected_features(self):
+        chosen = list(self.features)
+        if self.feature and self.feature not in chosen:
+            chosen.insert(0, self.feature)
+        if not chosen:
+            raise ValueError("Chọn ít nhất một tiêu chí dự báo.")
+        if len(chosen) > 6:
+            raise ValueError("Chỉ dự báo tối đa 6 tiêu chí mỗi lần.")
+        self.features = chosen
+        return self
 
 
 class SensorRecordRequest(StrictRequest):

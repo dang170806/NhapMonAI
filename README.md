@@ -15,12 +15,27 @@ if (-not (Test-Path .\venv\Scripts\python.exe)) { py -3.13 -m venv .\venv }
 .\venv\Scripts\python.exe -m pip install -r requirements.txt
 # Notebook và thư viện vẽ biểu đồ, không cần để chạy ứng dụng:
 # .\venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+```
+
+Các file `.joblib` không nằm trong Git. Máy vừa clone phải sinh chúng trước khi mở ứng dụng. Ba lệnh sau ghi model vào `models/saved/`:
+
+```powershell
+.\venv\Scripts\python.exe scripts/train_hk_temporal.py
+.\venv\Scripts\python.exe scripts/train_product_models.py
+.\venv\Scripts\python.exe scripts/train_sensor_classifiers.py
+```
+
+- `train_hk_temporal.py` ghi `models/saved/random_forest_hk_temporal_split.joblib` và các CSV trong `reports/hk_temporal_split/`. Seed 42, 200 cây, `max_features=sqrt`, train đến hết 2019.
+- `train_product_models.py` ghi bộ phân loại đủ chỉ tiêu và các bộ ước lượng hàu, cá giò vào `models/saved/product/`.
+- `train_sensor_classifiers.py` ghi thêm hai bộ phân loại bốn cảm biến vào cùng thư mục đó và cập nhật `manifest.json`.
+
+Sau đó mới khởi động:
+
+```powershell
 powershell -ExecutionPolicy Bypass -File .\scripts\start_product.ps1
 ```
 
-Lần chạy đầu sẽ tự tạo `.env` với mật khẩu PostgreSQL ngẫu nhiên, tải image PostgreSQL 16, tạo container và volume Docker, khởi tạo bảng/danh sách trạm/model rồi mở backend và PyGame. Không commit `.env`.
-
-Các file `.joblib` cũng không được commit. Trước khi chạy, máy cần có sẵn `models/saved/random_forest_hk_temporal_split.joblib` và các model trong `models/saved/product/`. Script chỉ mở cửa sổ desktop khi health báo database đã kết nối và đã nạp ít nhất 3 model.
+Lần chạy đầu sẽ tự tạo `.env` với mật khẩu PostgreSQL ngẫu nhiên, tải image PostgreSQL 16, tạo container và volume Docker, khởi tạo bảng/danh sách trạm/model rồi mở backend và PyGame. Không commit `.env`. Script chỉ mở cửa sổ desktop khi health báo database đã kết nối và đã nạp ít nhất 3 model. Nếu thiếu `.joblib`, chạy lại ba lệnh huấn luyện ở trên.
 
 Sau khi chạy:
 
@@ -127,17 +142,14 @@ Dữ liệu được gom median theo trạm/tháng; không tạo số đo cho th
 
 ## Tái tạo và báo cáo
 
+Ba lệnh sinh `.joblib` nằm ở mục **Chạy trên Windows**, trước `start_product.ps1`. Hai lệnh dưới đây không tạo model phân loại. Lệnh dự báo ghi chỉ số và manifest. Lệnh test kiểm tra API và luật đầu vào. Test nạp model hàu cần các file `.joblib` vừa được sinh trên máy.
+
 ```powershell
-.\venv\Scripts\python.exe scripts/train_hk_temporal.py
-.\venv\Scripts\python.exe scripts/train_product_models.py
-.\venv\Scripts\python.exe scripts/train_sensor_classifiers.py
 .\venv\Scripts\python.exe scripts/evaluate_hk_forecasting.py
 .\venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-`scripts/train_hk_temporal.py` là cách tái lập mô hình Hong Kong sau khi clone. Seed là 42, rừng có 200 cây, `max_features=sqrt`. Script ghi model vào `models/saved/random_forest_hk_temporal_split.joblib` và các CSV trong `reports/hk_temporal_split/`. Nhãn `Evaluation_Label` là ngưỡng của `Final_Score` (`<0.6`, `0.6–0.8`, `≥0.8`), không phải nhãn chuyên gia gán tay. `Final_Score` không được đưa vào model.
-
-Model sản phẩm nằm trong `models/saved/product/` trên máy local; kết quả model ở `reports/product_models/`; forecast ở `reports/hk_forecasting/`. Model HK đang phục vụ là bản temporal split trong `models/saved/`. Git theo dõi manifest JSON, không theo dõi file `.joblib`.
+`train_hk_temporal.py` dùng seed 42, 200 cây, `max_features=sqrt`. Nhãn `Evaluation_Label` là ngưỡng của `Final_Score` (`<0.6`, `0.6–0.8`, `≥0.8`), không phải nhãn chuyên gia gán tay. `Final_Score` không được đưa vào model. Kết quả model hàu và cá giò nằm ở `reports/product_models/`. Kết quả dự báo nằm ở `reports/hk_forecasting/`. Git theo dõi manifest JSON, không theo dõi file `.joblib`.
 
 ## Database
 

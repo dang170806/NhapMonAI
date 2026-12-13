@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from frontend.components.widgets import MUTED, PANEL, TEXT, TEAL, panel, text
+from frontend.components.widgets import MUTED, PANEL, RED, TEXT, TEAL, panel, text
 
 
 class BaseScreen:
@@ -25,7 +25,7 @@ class BaseScreen:
         self.loading = False
         if error:
             self.message = error
-            self.message_color = (238, 116, 124)
+            self.message_color = RED
         else:
             self.result = body
             self.message = "Đã nhận dữ liệu từ API."

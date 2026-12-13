@@ -5,7 +5,7 @@ from __future__ import annotations
 import pygame
 from datetime import datetime
 
-from frontend.components.widgets import BORDER, MUTED, PANEL_ALT, TEAL, TEXT, panel, text
+from frontend.components.widgets import BORDER, INPUT, MUTED, PANEL_ALT, TEAL, TEXT, panel, text
 
 
 class MeasurementForm:
@@ -26,8 +26,8 @@ class MeasurementForm:
             station_width = min(420, max(200, (area.width - 60) // 2))
             self.station_rect = pygame.Rect(area.x + 18, area.y + 38, station_width, 40)
             color = TEAL if self.focus == "__station__" else BORDER
-            pygame.draw.rect(surface, (8, 31, 44), self.station_rect, border_radius=8)
-            pygame.draw.rect(surface, color, self.station_rect, width=1, border_radius=8)
+            pygame.draw.rect(surface, INPUT, self.station_rect, border_radius=8)
+            pygame.draw.rect(surface, color, self.station_rect, width=2, border_radius=8)
             station_text = self.station or "Tên trạm hoặc để trống"
             text(surface, station_text, self.station_rect.x + 12, self.station_rect.y + 11, app.fonts["small"], TEXT if self.station else MUTED,
                  self.station_rect.width - 20)
@@ -35,9 +35,9 @@ class MeasurementForm:
             time_width = min(320, max(200, area.right - time_x - 18))
             self.time_rect = pygame.Rect(time_x, area.y + 38, time_width, 40)
             text(surface, "Thời điểm đo (YYYY-MM-DD HH:MM)", time_x, area.y + 14, app.fonts["tiny"], MUTED)
-            pygame.draw.rect(surface, (8, 31, 44), self.time_rect, border_radius=8)
+            pygame.draw.rect(surface, INPUT, self.time_rect, border_radius=8)
             pygame.draw.rect(surface, TEAL if self.focus == "__measured_at__" else BORDER,
-                             self.time_rect, width=1, border_radius=8)
+                             self.time_rect, width=2, border_radius=8)
             text(surface, self.measured_at, self.time_rect.x + 12, self.time_rect.y + 11,
                  app.fonts["small"], TEXT, self.time_rect.width - 20)
         else:
@@ -67,8 +67,8 @@ class MeasurementForm:
             text(surface, key, rect.x + 2, rect.y, app.fonts["tiny"], MUTED, rect.width - 6)
             input_rect = pygame.Rect(rect.x, rect.y + 22, rect.width, 38)
             color = TEAL if self.focus == key else BORDER
-            pygame.draw.rect(surface, (8, 31, 44), input_rect, border_radius=8)
-            pygame.draw.rect(surface, color, input_rect, width=1, border_radius=8)
+            pygame.draw.rect(surface, INPUT, input_rect, border_radius=8)
+            pygame.draw.rect(surface, color, input_rect, width=2, border_radius=8)
             value = self.values.get(key, "")
             value = value if value else "Nhập giá trị"
             text(surface, value, input_rect.x + 10, input_rect.y + 10, app.fonts["small"], TEXT if self.values.get(key) else MUTED,

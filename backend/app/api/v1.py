@@ -266,13 +266,7 @@ def analyze(payload: MonitoringRequest, db: Session = Depends(db_session)):
             "provenance_warning": "Các model Oyster/Cobia hiện được đánh giá trên dữ liệu tăng cường theo quy tắc."}
 
 
-@router.post("/forecast")
-def forecast(payload: ForecastRequest, db: Session = Depends(db_session)):
-    try:
-        result = forecast_three_months(payload.station, payload.feature)
-    except (ValueError, FileNotFoundError) as exc:
-        raise HTTPException(status_code=422, detail=str(exc)) from exc
-    _require_db()
+def _attach_forecast_quality(result: dict) -> dict:
     result["forecast_origin_note"] = "Dự báo bắt đầu sau tháng đo cuối cùng trong bộ dữ liệu HK; dữ liệu hiện kết thúc năm 2024."
     result["source_is_stale"] = result["last_observed_month"] < (pd.Timestamp.now().to_period("M") - 3).strftime("%Y-%m")
     if result["source_is_stale"]:
@@ -283,7 +277,7 @@ def forecast(payload: ForecastRequest, db: Session = Depends(db_session)):
         quality_rows = pd.read_csv(quality_path)
         for item in result["forecasts"]:
             selected = quality_rows[
-                (quality_rows["Feature"] == payload.feature)
+                (quality_rows["Feature"] == result["feature"])
                 & (quality_rows["Horizon_Months"] == item["horizon_months"])
             ]
             if selected.empty:
@@ -296,12 +290,40 @@ def forecast(payload: ForecastRequest, db: Session = Depends(db_session)):
                 "method_selected_on_validation": row["Selected_Method"],
             }
             if float(row["R2"]) < 0:
-                quality_warnings.append(f"Horizon {item['horizon_months']}: final test R²={float(row['R2']):.3f}; this feature/horizon may forecast poorly.")
+                quality_warnings.append(
+                    f"{result['feature']} • bước {item['horizon_months']}: R²={float(row['R2']):.3f}"
+                )
     if quality_warnings:
         result["model_quality_warnings"] = quality_warnings
-    with db.begin():
-        save_forecast(db, payload.station, result)
     return result
+
+
+@router.post("/forecast")
+def forecast(payload: ForecastRequest, db: Session = Depends(db_session)):
+    _require_db()
+    results = []
+    errors = []
+    for feature in payload.features:
+        try:
+            result = forecast_three_months(payload.station, feature)
+        except (ValueError, FileNotFoundError) as exc:
+            errors.append({"feature": feature, "detail": str(exc)})
+            continue
+        results.append(_attach_forecast_quality(result))
+    if not results:
+        detail = errors[0]["detail"] if len(errors) == 1 else errors
+        raise HTTPException(status_code=422, detail=detail)
+    with db.begin():
+        for result in results:
+            save_forecast(db, payload.station, result)
+    if payload.feature and payload.features == [payload.feature]:
+        return results[0]
+    return {
+        "station": payload.station,
+        "results": results,
+        "errors": errors,
+        "forecast_origin_note": results[0]["forecast_origin_note"],
+    }
 
 
 @router.get("/records")

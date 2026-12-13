@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from frontend.components.widgets import BG, BORDER, MUTED, SIDEBAR, TEAL, TEXT, button, panel, text
+from frontend.components.widgets import AMBER, BG, BORDER, GREEN, INPUT, MUTED, NAV_ACTIVE, PANEL_ALT, SIDEBAR, TEAL, TEXT, button, panel, text
 from frontend.screens.about import AboutScreen
 from frontend.screens.classification import ClassificationScreen
 from frontend.screens.dashboard import DashboardScreen
@@ -44,11 +44,11 @@ class DesktopApp:
         self.clock = pygame.time.Clock()
         self.api = ApiClient()
         self.fonts = {
-            "title": pygame.font.SysFont("Segoe UI", 29, bold=True),
-            "large": pygame.font.SysFont("Segoe UI", 27, bold=True),
-            "heading": pygame.font.SysFont("Segoe UI", 19, bold=True),
-            "small": pygame.font.SysFont("Segoe UI", 14),
-            "tiny": pygame.font.SysFont("Segoe UI", 12),
+            "title": pygame.font.SysFont("Segoe UI", 28, bold=True),
+            "large": pygame.font.SysFont("Segoe UI", 26, bold=True),
+            "heading": pygame.font.SysFont("Segoe UI", 18, bold=True),
+            "small": pygame.font.SysFont("Segoe UI", 15),
+            "tiny": pygame.font.SysFont("Segoe UI", 13),
         }
         self.screens = {key: cls() for key, _, cls in NAVIGATION}
         self.active_key = "dashboard"
@@ -79,11 +79,11 @@ class DesktopApp:
         pygame.draw.line(self.surface, BORDER, (sidebar.right - 1, 0), (sidebar.right - 1, height), 1)
         brand = pygame.Rect(18, 22, 48, 48)
         pygame.draw.rect(self.surface, TEAL, brand, border_radius=14)
-        text(self.surface, "WQ", brand.x + 7, brand.y + 13, self.fonts["heading"], BG)
+        text(self.surface, "WQ", brand.x + 7, brand.y + 13, self.fonts["heading"], (255, 255, 255))
         text(self.surface, "WATER QUALITY", 78, 23, self.fonts["small"], TEXT)
         text(self.surface, "AI MONITORING", 78, 46, self.fonts["tiny"], MUTED)
 
-        pygame.draw.rect(self.surface, (9, 29, 42), topbar)
+        pygame.draw.rect(self.surface, INPUT, topbar)
         pygame.draw.line(self.surface, BORDER, (topbar.x, topbar.bottom - 1), (width, topbar.bottom - 1), 1)
         title = dict((key, label) for key, label, _ in NAVIGATION)[self.active_key]
         text(self.surface, title, topbar.x + 28, 20, self.fonts["heading"], TEXT)
@@ -91,7 +91,7 @@ class DesktopApp:
         api_state = self.health.get("status", "đang kết nối") if self.health else "đang kết nối"
         db_state = self.health.get("database", "checking") if self.health else "checking"
         ready = api_state == "ok" and db_state == "connected"
-        pygame.draw.circle(self.surface, (94, 218, 155) if ready else (248, 192, 93), (width - 238, 34), 6)
+        pygame.draw.circle(self.surface, GREEN if ready else AMBER, (width - 238, 34), 6)
         text(self.surface, f"API {api_state}  •  DB {db_state}", width - 222, 26, self.fonts["tiny"], MUTED)
 
         self._nav_rects = []
@@ -100,16 +100,16 @@ class DesktopApp:
             rect = pygame.Rect(14, nav_y + index * 55, 216, 44)
             is_active = key == self.active_key
             if is_active:
-                pygame.draw.rect(self.surface, (19, 75, 89), rect, border_radius=11)
+                pygame.draw.rect(self.surface, NAV_ACTIVE, rect, border_radius=11)
                 pygame.draw.rect(self.surface, TEAL, pygame.Rect(rect.x, rect.y + 8, 3, 28), border_radius=2)
             text(self.surface, f"{index + 1:02d}", rect.x + 16, rect.y + 13, self.fonts["tiny"], TEAL if is_active else MUTED)
-            text(self.surface, label, rect.x + 52, rect.y + 12, self.fonts["small"], TEXT if is_active else MUTED)
+            text(self.surface, label, rect.x + 52, rect.y + 12, self.fonts["small"], TEXT)
             self._nav_rects.append((rect, key))
 
         footer_y = height - 98
-        panel(self.surface, pygame.Rect(14, footer_y, 216, 78), radius=12, fill=(12, 41, 56))
-        text(self.surface, "Local demo", 28, footer_y + 13, self.fonts["tiny"], TEAL)
-        text(self.surface, "Model results require review", 28, footer_y + 38, self.fonts["tiny"], MUTED, 190)
+        panel(self.surface, pygame.Rect(14, footer_y, 216, 78), radius=12, fill=PANEL_ALT)
+        text(self.surface, "Chạy trên máy này", 28, footer_y + 16, self.fonts["tiny"], TEAL)
+        text(self.surface, "Đối chiếu trước khi dùng", 28, footer_y + 40, self.fonts["tiny"], MUTED, 188)
         self.active_screen.draw(self, content)
 
     def process_api(self):

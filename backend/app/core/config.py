@@ -19,7 +19,7 @@ def env(name: str, default: str | None = None) -> str | None:
 
 DATABASE_URL = env("DATABASE_URL")
 API_HOST = env("API_HOST", "127.0.0.1")
-API_PORT = int(env("API_PORT", "8000"))
+API_PORT = int(env("API_PORT", "8001"))
 APP_TITLE = env("APP_TITLE", "HK Water Quality AI")
 APP_VERSION = "1.0.0"
 MODEL_DIR = ROOT / "models" / "saved"

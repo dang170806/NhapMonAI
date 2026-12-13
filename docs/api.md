@@ -27,10 +27,10 @@ For Oyster/Cobia, set `input_mode` to `sensor_only` and send the four sensor fea
 ### `POST /api/v1/forecast`
 
 ```json
-{"station": "YOUR_HK_STATION", "feature": "Temperature (°C)"}
+{"station": "YOUR_HK_STATION", "features": ["Temperature (°C)", "pH"]}
 ```
 
-The response contains three calendar months after the last observed HK month for that station. It includes per-horizon held-out MAE/RMSE/R², a stale-data warning where applicable, and a model quality warning for negative final-test R².
+`feature` vẫn nhận một tiêu chí và trả về đúng một kết quả ba tháng. `features` nhận danh sách tiêu chí và trả về `results` cùng `errors` cho tiêu chí không đủ lịch sử. Mỗi kết quả gồm ba tháng sau tháng quan trắc cuối của trạm, MAE/RMSE/R² trên kỳ kiểm tra, cảnh báo dữ liệu cũ và cảnh báo khi R² âm.
 
 ## Query endpoints
 

@@ -1,0 +1,146 @@
+{
+  "seed": 42,
+  "train_through_year": 2019,
+  "test_years": "2020-2024",
+  "random_forest_params": {
+    "n_estimators": 200,
+    "max_depth": null,
+    "min_samples_leaf": 1,
+    "max_features": "sqrt",
+    "bootstrap": true,
+    "random_state": 42
+  },
+  "deployed_features": [
+    "Unionised Ammonia (mg/L)",
+    "Temperature (°C)",
+    "Suspended Solids (mg/L)",
+    "Secchi Disc Depth (M)",
+    "Salinity (psu)",
+    "pH",
+    "Orthophosphate Phosphorus (mg/L)",
+    "Faecal Coliforms (cfu/100mL)",
+    "Dissolved Oxygen (mg/L)",
+    "5-day Biochemical Oxygen Demand (mg/L)",
+    "Depth"
+  ],
+  "excluded_from_deployed_model": [
+    "Final_Score",
+    "Sample No",
+    "Station",
+    "Dates",
+    "Sed_Station",
+    "Zinc (mg/kg)",
+    "Total Cyanide (mg/kg)",
+    "Mercury (mg/kg)",
+    "Lead (mg/kg)",
+    "Copper (mg/kg)",
+    "Chromium (mg/kg)",
+    "Chemical Oxygen Demand (mg/kg)",
+    "Cadmium (mg/kg)",
+    "Arsenic (mg/kg)"
+  ],
+  "train_rows": 82670,
+  "test_rows": 13424,
+  "train_bad_class_share": 0.6451312447078746,
+  "test_bad_class_share": 0.48532479141835516,
+  "data_quality": {
+    "rows": 96094,
+    "samples": 33850,
+    "rows_per_sample": {
+      "1": 1503,
+      "2": 2450,
+      "3": 29897
+    },
+    "ammonia_exactly_0_001_share": 0.26082793930942616,
+    "share_of_samples_with_identical_value_across_depths": {
+      "Secchi Disc Depth (M)": 1.0,
+      "pH": 0.5289512555391432,
+      "Unionised Ammonia (mg/L)": 0.4337666174298375,
+      "Salinity (psu)": 0.18726735598227473,
+      "Temperature (°C)": 0.16440177252584934,
+      "Dissolved Oxygen (mg/L)": 0.0858493353028065,
+      "Suspended Solids (mg/L)": 0.05799113737075332
+    },
+    "label_rule": "Final_Score < 0.6 -> Không nuôi được; 0.6 <= score < 0.8 -> Trung tính; score >= 0.8 -> Nuôi được",
+    "label_matches_rule": true
+  },
+  "class_metrics": [
+    {
+      "Label": "Không nuôi được",
+      "Support": 6515,
+      "Precision": 0.8640582347588717,
+      "Recall": 0.7287797390636992,
+      "F1": 0.7906744379683597
+    },
+    {
+      "Label": "Trung tính",
+      "Support": 5881,
+      "Precision": 0.7270430906389301,
+      "Recall": 0.832001360312872,
+      "F1": 0.7759892157640156
+    },
+    {
+      "Label": "Nuôi được",
+      "Support": 1028,
+      "Precision": 0.6422018348623854,
+      "Recall": 0.7490272373540856,
+      "F1": 0.691513246519982
+    }
+  ],
+  "comparison": [
+    {
+      "Model": "majority_class",
+      "Rows": 13424,
+      "Accuracy": 0.48532479141835516,
+      "Macro_F1": 0.21783105137335543,
+      "Macro_Precision": 0.16177493047278504,
+      "Macro_Recall": 0.3333333333333333,
+      "Balanced_Accuracy": 0.3333333333333333
+    },
+    {
+      "Model": "logistic_regression",
+      "Rows": 13424,
+      "Accuracy": 0.600119189511323,
+      "Macro_F1": 0.5399922703899754,
+      "Macro_Precision": 0.5380955262925672,
+      "Macro_Recall": 0.5555903037499205,
+      "Balanced_Accuracy": 0.5555903037499205
+    },
+    {
+      "Model": "random_forest_water",
+      "Rows": 13424,
+      "Accuracy": 0.7755512514898689,
+      "Macro_F1": 0.7527256334174525,
+      "Macro_Precision": 0.7444343867533957,
+      "Macro_Recall": 0.7699361122435523,
+      "Balanced_Accuracy": 0.7699361122435523
+    },
+    {
+      "Model": "random_forest_water_same_sediment_rows",
+      "Rows": 13424,
+      "Accuracy": 0.7755512514898689,
+      "Macro_F1": 0.7527256334174525,
+      "Macro_Precision": 0.7444343867533957,
+      "Macro_Recall": 0.7699361122435523,
+      "Balanced_Accuracy": 0.7699361122435523
+    },
+    {
+      "Model": "random_forest_water_plus_sediment",
+      "Rows": 13424,
+      "Accuracy": 0.9254320619785459,
+      "Macro_F1": 0.8891442062469714,
+      "Macro_Precision": 0.9062417867357029,
+      "Macro_Recall": 0.8761514364723543,
+      "Balanced_Accuracy": 0.8761514364723543
+    },
+    {
+      "Model": "random_forest_water_by_sample",
+      "Rows": 4746,
+      "Accuracy": 0.7764433206911083,
+      "Macro_F1": 0.7471831572100053,
+      "Macro_Precision": 0.737932699524546,
+      "Macro_Recall": 0.7640609833380873,
+      "Balanced_Accuracy": 0.7640609833380873
+    }
+  ]
+}

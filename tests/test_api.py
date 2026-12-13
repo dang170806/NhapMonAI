@@ -4,7 +4,7 @@ from pydantic import ValidationError
 
 from backend.app.main import app
 from backend.app.api.v1 import _metrics_tables
-from backend.app.schemas import ClassificationRequest, MonitoringRequest
+from backend.app.schemas import ClassificationRequest, ForecastRequest, MonitoringRequest
 
 
 class ApiSmokeTests(unittest.TestCase):
@@ -33,6 +33,15 @@ class ApiSmokeTests(unittest.TestCase):
             with self.subTest(model=model.__name__):
                 with self.assertRaises(ValidationError):
                     model(species="hk", input_mode="sensor_only", values={"pH": 8.0})
+
+    def test_forecast_request_accepts_one_feature_or_a_list(self):
+        single = ForecastRequest(station="SM1", feature="pH")
+        self.assertEqual(single.features, ["pH"])
+        many = ForecastRequest(station="SM1", features=["pH", "Temperature (°C)"])
+        self.assertEqual(many.features, ["pH", "Temperature (°C)"])
+        self.assertIsNone(many.feature)
+        with self.assertRaises(ValidationError):
+            ForecastRequest(station="SM1")
 
 
 if __name__ == "__main__":
