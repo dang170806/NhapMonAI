@@ -18,6 +18,8 @@ powershell -ExecutionPolicy Bypass -File .\scripts\start_product.ps1
 
 Lần chạy đầu sẽ tự tạo `.env` với mật khẩu PostgreSQL ngẫu nhiên, tải image PostgreSQL 16, tạo container và volume Docker, khởi tạo bảng/danh sách trạm/model rồi mở backend và PyGame. Không commit `.env`.
 
+Các file `.joblib` cũng không được commit. Trước khi chạy, máy cần có sẵn `models/saved/random_forest_hk_temporal_split.joblib` và các model trong `models/saved/product/`. Script chỉ mở cửa sổ desktop khi health báo database đã kết nối và đã nạp ít nhất 3 model.
+
 Sau khi chạy:
 
 - Desktop app: cửa sổ PyGame.
@@ -70,7 +72,7 @@ Mở cửa sổ PowerShell thứ hai để chạy `scripts/run_frontend.ps1`.
 | POST | `/api/v1/sensor/records` | Lưu giá trị đo đầu vào |
 | POST | `/api/v1/sensor/complete` | Imputation Oyster/Cobia |
 | POST | `/api/v1/predictions/{species}` | Classification `hk`, `oyster` hoặc `cobia` |
-| POST | `/api/v1/monitoring/analyze` | Classification và imputation; sensor-only nhận 4 phép đo cho Oyster/Cobia |
+| POST | `/api/v1/monitoring/analyze` | Oyster/Cobia ở chế độ 4 sensor: phân loại và imputation. Chế độ đủ chỉ tiêu chỉ phân loại. HK không nhận `sensor_only` |
 | POST | `/api/v1/forecast` | Dự báo 1–3 tháng cho trạm HK |
 | GET | `/api/v1/records` | Lịch sử sensor và classification/imputation liên quan |
 | GET | `/api/v1/records/export.csv` | Xuất sensor records CSV |
@@ -102,11 +104,16 @@ Ví dụ yêu cầu classification (dùng **tất cả** feature do `/api/v1/mod
 
 ### HK
 
-Dataset gốc: `data/raw/hk/HK-dataset-final.csv`; 96.094 quan sát, 94 trạm nước, 1986–2024. API nạp model temporal đã lưu tại `models/saved/random_forest_hk_temporal_split.joblib`, train đến hết 2019. Màn hiệu năng đọc importance và kết quả theo năm của đúng model này. `Final_Score` và `Sample No` không nằm trong feature. Lịch sử đầy đủ nằm trong CSV; lần khởi tạo database chỉ seed danh sách trạm và model metadata, không nhân bản 96 nghìn hàng vào PostgreSQL.
+Dataset gốc: `data/raw/hk/HK-dataset-final.csv`; 96.094 quan sát, 94 trạm nước, 1986–2024. API nạp model temporal tại `models/saved/random_forest_hk_temporal_split.joblib`, train đến hết 2019. File này nằm trên máy chạy ứng dụng, không nằm trong Git. Màn hiệu năng đọc importance và kết quả theo năm của đúng model này. `Final_Score` và `Sample No` không nằm trong feature. Lịch sử đầy đủ nằm trong CSV; lần khởi tạo database chỉ seed danh sách trạm và model metadata, không nhân bản 96 nghìn hàng vào PostgreSQL.
 
 ### Oyster và Cobia
 
-Mỗi loài dùng file train/test riêng, không gộp với HK hoặc loài kia. Tên file ghi rõ `data_aug_full_rule_50k`; báo cáo gắn provenance là rule-based augmented data. Classifier loại `score_overall` khỏi input vì quan hệ gần với label. Test Macro F1 xấp xỉ 0,9992 (Oyster) và 0,9998 (Cobia), nhưng đây chỉ là khả năng tái tạo nhãn benchmark, không phải độ chính xác hiện trường. Cobia test có 14 duplicate rows; báo cáo giữ đúng file test đã cung cấp.
+Mỗi loài dùng file train/test riêng, không gộp với HK hoặc loài kia. Các file là dữ liệu tăng cường theo luật:
+
+- Hàu: `data/raw/oyster/data_aug_full_rule_50k_train.csv` và `data/raw/oyster/data_aug_full_rule_50k_test(1).csv`
+- Cá giò: `data/raw/cobia/data_aug_full_rule_50k_train(1).csv` và `data/raw/cobia/data_aug_full_rule_50k_test(2).csv`
+
+Classifier loại `score_overall` khỏi input vì quan hệ gần với label. Test Macro F1 xấp xỉ 0,9992 (Oyster) và 0,9998 (Cobia), nhưng đây chỉ là khả năng tái tạo nhãn benchmark, không phải độ chính xác hiện trường. Cobia test có 14 duplicate rows; báo cáo giữ đúng file test đã cung cấp.
 
 Imputation đánh giá artificial missing trên file test tách riêng và so với median baseline. Các model cải thiện MAE trên từng target trong bộ benchmark hiện có, nhưng chưa được xác thực bằng sensor field data.
 
@@ -125,7 +132,7 @@ Dữ liệu được gom median theo trạm/tháng; không tạo số đo cho th
 .\venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-Model sản phẩm mới nằm trong `models/saved/product/`; kết quả model ở `reports/product_models/`; forecast ở `reports/hk_forecasting/`. Model HK đang phục vụ là bản temporal split trong `models/saved/`.
+Model sản phẩm nằm trong `models/saved/product/` trên máy local; kết quả model ở `reports/product_models/`; forecast ở `reports/hk_forecasting/`. Model HK đang phục vụ là bản temporal split trong `models/saved/`. Git theo dõi manifest JSON, không theo dõi file `.joblib`.
 
 ## Database
 
@@ -142,9 +149,10 @@ Model sản phẩm mới nằm trong `models/saved/product/`; kết quả model 
 backend/app/          FastAPI, schemas, services, SQLAlchemy
 database/             PostgreSQL schema
 frontend/             PyGame screens, widgets, asynchronous API client
-models/saved/product/ Oyster/Cobia classifier và imputer artifacts
-reports/              Metrics hiện có và kết quả mới
+models/saved/         Model .joblib local và manifest JSON
+reports/              CSV metrics mà màn hiệu năng và cảnh báo dự báo đọc
 scripts/              Train/evaluate, start/stop Windows
-src/forecasting/      Dự báo tháng cho trạm HK
+src/forecasting/      Dự báo tháng cho trạm HK, được API gọi
+src/data/cleaning.py  Script làm sạch CSV cục bộ; API không import file này
 tests/                Unit/API schema smoke checks
 ```
