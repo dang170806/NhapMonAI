@@ -133,9 +133,9 @@ CHỈ TIÊU QUAN TRẮC PHỤC VỤ NUÔI TRỒNG THỦY SẢN
 \addcontentsline{toc}{chapter}{MỞ ĐẦU}
 Nuôi trồng thủy sản phụ thuộc trực tiếp vào chất lượng nước. Nhiệt độ, độ mặn, oxy hòa tan, pH, chất rắn lơ lửng, nhu cầu oxy sinh hóa và các muối dinh dưỡng thay đổi theo mùa, theo tầng nước và theo trạm quan trắc. Khi các chỉ tiêu này được đo đầy đủ và được giải thích đúng, người vận hành có cơ sở để phân biệt vùng nước phù hợp, trung tính hoặc không phù hợp cho nuôi trồng. Khi thiếu phép đo phòng thí nghiệm, việc chờ đủ bộ chỉ tiêu làm chậm quyết định; khi có đủ lịch sử, việc nhìn trước vài tháng giúp chuẩn bị vận hành.
 
-Báo cáo này trình bày một ứng dụng cục bộ hỗ trợ ba việc: phân loại mức độ phù hợp nuôi trồng từ các chỉ tiêu đã đo, ước lượng một số chỉ tiêu còn thiếu từ bốn cảm biến thông dụng, và dự báo ngắn hạn các chỉ tiêu quan trắc tại các trạm. Dữ liệu được tách thành ba nguồn, không trộn với nhau. Nguồn thứ nhất là chuỗi quan trắc vùng biển Hong Kong, 96{,}094 quan sát tại 94 trạm, từ ngày 02/01/1986 đến ngày 30/12/2024. Nhãn gồm ba lớp: \textit{Không nuôi được}, \textit{Trung tính} và \textit{Nuôi được}. Nguồn thứ hai và thứ ba là bộ dữ liệu hàu và cá giò, mỗi bộ 40{,}000 dòng huấn luyện và 10{,}000 dòng kiểm tra, được ghi rõ là dữ liệu tăng cường theo luật.
+Báo cáo này trình bày một ứng dụng cục bộ hỗ trợ ba việc: phân loại mức độ phù hợp nuôi trồng từ các chỉ tiêu đã đo, ước lượng một số chỉ tiêu còn thiếu từ bốn cảm biến thông dụng, và dự báo ngắn hạn các chỉ tiêu quan trắc tại các trạm. Dữ liệu được tách thành ba nguồn, không trộn với nhau. Nguồn thứ nhất là chuỗi quan trắc vùng biển Hong Kong, 96{,}094 quan sát tại 94 trạm, từ ngày 02/01/1986 đến ngày 30/12/2024. Nhãn gồm ba lớp: \textit{Không nuôi được}, \textit{Trung tính} và \textit{Nuôi được}. Ba lớp này là ngưỡng của cột \texttt{Final\_Score} (dưới 0{,}6, từ 0{,}6 đến dưới 0{,}8, và từ 0{,}8 trở lên), không phải nhãn do chuyên gia gán cho từng mẫu. Nguồn thứ hai và thứ ba là bộ dữ liệu hàu và cá giò, mỗi bộ 40{,}000 dòng huấn luyện và 10{,}000 dòng kiểm tra, được ghi rõ là dữ liệu tăng cường theo luật.
 
-Mô hình Hong Kong được đưa vào ứng dụng là Random Forest đã huấn luyện đến hết năm 2019 và đánh giá trên giai đoạn 2020--2024. Trên 13{,}424 quan sát kiểm tra, độ chính xác đạt 0{,}784 và Macro-F1 đạt 0{,}768. Với hàu và cá giò, bộ phân loại đủ chỉ tiêu đạt Macro-F1 xấp xỉ 0{,}999 trên tập kiểm tra tăng cường. Con số này phản ánh khả năng tái tạo luật gán nhãn của bộ dữ liệu, không phải độ chính xác ngoài hiện trường. Bộ phân loại chỉ dùng bốn cảm biến đạt Macro-F1 khoảng 0{,}760 với hàu và 0{,}751 với cá giò, phù hợp vai trò sàng lọc sơ bộ. Mô hình ước lượng chỉ tiêu thiếu có $R^2$ từ 0{,}181 đến 0{,}360. Dự báo một đến ba tháng dùng giá trị tháng trước hoặc cùng tháng năm trước; nhiệt độ và độ mặn có $R^2$ dương, trong khi oxy hòa tan, pH, amoniac và chất rắn lơ lửng có $R^2$ âm trên kỳ kiểm tra 2021--2024.
+Mô hình Hong Kong được đưa vào ứng dụng là Random Forest, seed 42, 200 cây, huấn luyện đến hết năm 2019 và đánh giá trên giai đoạn 2020--2024. Trên 13{,}424 quan sát kiểm tra, độ chính xác đạt 0{,}776 và Macro-F1 đạt 0{,}753. Cùng lát cắt, lớp đa số đạt Accuracy 0{,}485 và hồi quy logistic đạt Macro-F1 0{,}540. Với hàu và cá giò, bộ phân loại đủ chỉ tiêu đạt Macro-F1 xấp xỉ 0{,}999 trên tập kiểm tra tăng cường. Con số này phản ánh khả năng tái tạo luật gán nhãn của bộ dữ liệu, không phải độ chính xác ngoài hiện trường. Bộ phân loại chỉ dùng bốn cảm biến đạt Macro-F1 khoảng 0{,}760 với hàu và 0{,}751 với cá giò, phù hợp vai trò sàng lọc sơ bộ. Mô hình ước lượng chỉ tiêu thiếu có $R^2$ từ 0{,}181 đến 0{,}360. Dự báo một đến ba tháng dùng giá trị tháng trước hoặc cùng tháng năm trước; nhiệt độ và độ mặn có $R^2$ dương, trong khi oxy hòa tan, pH, amoniac và chất rắn lơ lửng có $R^2$ âm trên kỳ kiểm tra 2021--2024.
 
 Ứng dụng gồm cửa sổ desktop viết bằng PyGame, API FastAPI và PostgreSQL chạy trên máy người dùng. Lịch sử quan trắc gốc được đọc từ CSV. Cơ sở dữ liệu chỉ lưu trạm, phiên bản mô hình, số đo người dùng nhập và kết quả mô hình sinh ra.
 
@@ -183,7 +183,7 @@ Mục tiêu tổng quát là xây dựng một quy trình có kiểm chứng đ�
 \end{enumerate}
 
 \section{Ý nghĩa khoa học và thực tiễn của đề tài}
-\textbf{Ý nghĩa khoa học.} Đề tài tách ba bài toán hay bị gộp nhầm: phân loại trên dữ liệu quan trắc thật theo thời gian, phân loại trên dữ liệu tăng cường theo luật, và dự báo nền bằng quy tắc thời gian. Việc đánh giá Hong Kong trên các năm sau năm huấn luyện cho một ước lượng thận trọng hơn so với việc xáo trộn quá khứ và tương lai vào cùng một tập kiểm tra. Việc loại \texttt{Final\_Score} và \texttt{score\_overall} tránh trường hợp mô hình học lại chính công thức đã sinh ra nhãn.
+\textbf{Ý nghĩa khoa học.} Đề tài tách ba bài toán hay bị gộp nhầm: phân loại trên số đo quan trắc theo thời gian, phân loại trên dữ liệu tăng cường theo luật, và dự báo nền bằng quy tắc thời gian. Việc đánh giá Hong Kong trên các năm sau năm huấn luyện cho một ước lượng thận trọng hơn so với việc xáo trộn quá khứ và tương lai vào cùng một tập kiểm tra. Nhãn Hong Kong cũng là nhãn theo luật, vì \texttt{Evaluation\_Label} trùng khít ngưỡng của \texttt{Final\_Score}. Cột điểm đó bị loại khỏi đặc trưng để mô hình không đọc lại công thức vừa sinh ra nhãn. \texttt{score\_overall} của hàu và cá giò bị loại vì cùng lý do.
 
 \textbf{Ý nghĩa thực tiễn.} Ứng dụng cho phép nhập số đo, xem nhãn dự đoán cùng xác suất lớp, thấy rõ giá trị nào là cảm biến và giá trị nào là ước lượng, rồi xem dự báo ba tháng cùng cảnh báo khi $R^2$ trên kỳ kiểm tra cuối là âm. Toàn bộ chạy tại máy người dùng. PostgreSQL không được đưa ra mạng công cộng và không bật cơ chế đăng nhập, đúng phạm vi một công cụ cục bộ.
 
@@ -256,7 +256,9 @@ Nuôi được        & 9{,}183  & 9{,}56 \\
 \end{tabular}
 \end{table}
 
-Mười một đặc trưng đưa vào rừng ngẫu nhiên là: amoniac không ion hóa, nhiệt độ, chất rắn lơ lửng, độ sâu đĩa Secchi, độ mặn, pH, phosphor dạng orthophosphate, coliform phân, oxy hòa tan, BOD5 và độ sâu tầng nước. \texttt{Final\_Score} và \texttt{Sample No} bị loại. Tên trạm và ngày chỉ dùng để chia thời gian, để gom dự báo và để hiển thị, không đưa vào véc-tơ phân loại.
+\texttt{Evaluation\_Label} trùng hoàn toàn quy tắc ngưỡng của \texttt{Final\_Score}: dưới 0{,}6 là \textit{Không nuôi được}, từ 0{,}6 đến dưới 0{,}8 là \textit{Trung tính}, từ 0{,}8 trở lên là \textit{Nuôi được}. Số đo là quan trắc, nhưng nhãn không phải ý kiến chuyên gia gán từng dòng. Mô hình đang chạy chỉ nhận mười một cột nước: amoniac không ion hóa, nhiệt độ, chất rắn lơ lửng, độ sâu đĩa Secchi, độ mặn, pH, phosphor dạng orthophosphate, coliform phân, oxy hòa tan, BOD5 và độ sâu tầng nước. \texttt{Final\_Score}, \texttt{Sample No}, tên trạm, ngày và mã trạm trầm tích bị loại. Chín cột trầm tích (kẽm, xyanua tổng, thủy ngân, chì, đồng, crôm, COD, cadimi, asen) cũng không vào mô hình triển khai, vì API không nhận các cột đó. Một rừng cùng siêu tham số, học thêm chín cột này trên đúng các dòng đã đủ số, nâng Macro-F1 từ 0{,}753 lên 0{,}889. Trần của mô hình mười một cột vì vậy gắn với việc thiếu đầu vào của công thức điểm, chứ không chỉ với năng lực của rừng ngẫu nhiên. Rừng có trầm tích không được lưu thành model của ứng dụng.
+
+96{,}094 dòng thuộc 33{,}850 mẫu, khóa bởi trạm, ngày và số mẫu. 29{,}897 mẫu có ba tầng nước, 2{,}450 mẫu có hai tầng và 1{,}503 mẫu có một tầng. Trong các mẫu, Secchi trùng nhau giữa các tầng ở 100\% mẫu, pH ở 52{,}9\%, amoniac ở 43{,}4\%, độ mặn ở 18{,}7\%, nhiệt độ ở 16{,}4\%, oxy hòa tan ở 8{,}6\% và chất rắn lơ lửng ở 5{,}8\%. Các dòng cùng mẫu vì thế không độc lập. Amoniac không ion hóa bằng đúng 0{,}001 mg/L ở 26{,}1\% số dòng. Ở các dòng đầu năm 1986, TSS 6{,}350773 mg/L, Secchi 2{,}396675 m và pH 8{,}0358 lặp lại giữa nhiều trạm và nhiều ngày, đúng dạng một giá trị điền sẵn hơn là một loạt phép đo khác nhau. Báo cáo vẫn tính điểm trên từng dòng, vì đó là đơn vị mà API phân loại, và thêm một kết quả gộp theo mẫu ở Chương 5.
 
 \subsection{Hàu và cá giò}
 Mỗi loài có một tệp huấn luyện 40{,}000 dòng và một tệp kiểm tra 10{,}000 dòng, tên tệp ghi rõ \texttt{data\_aug\_full\_rule\_50k}. Nhãn là \texttt{label3}. Trên tập kiểm tra hàu, ba lớp có 3{,}400, 3{,}400 và 3{,}200 mẫu, tức gần cân bằng. Đây là hệ quả của cách sinh dữ liệu, không phải phân bố hiện trường.
@@ -273,9 +275,7 @@ Một mô hình trông rất chính xác có thể chỉ đang đọc một cộ
 
 \section{Thiết kế đánh giá}
 \subsection{Lát cắt thời gian cho Hong Kong}
-Rừng ngẫu nhiên được huấn luyện trên các quan sát đến hết năm 2019. Tập kiểm tra là 13{,}424 quan sát của các năm 2020--2024. Cách chia này trả lời câu hỏi mô hình còn dùng được khi phân bố nước những năm sau có đổi hay không. Độ quan trọng đặc trưng được tính trên chính pipeline temporal này.
-
-Một bảng so sánh Random Forest với hồi quy logistic vẫn còn trong thư mục thực nghiệm nền, với Macro-F1 lần lượt 0{,}815 và 0{,}621. Bảng đó không cùng giao thức với lát cắt 2020--2024, nên không được dùng làm số liệu của mô hình đang chạy. Ứng dụng chỉ hiển thị importance và kết quả theo năm của mô hình temporal.
+Rừng ngẫu nhiên được huấn luyện trên 82{,}670 quan sát đến hết năm 2019 và kiểm tra trên 13{,}424 quan sát của các năm 2020--2024. Siêu tham số cố định trong \texttt{scripts/train\_hk\_temporal.py}: 200 cây, không giới hạn độ sâu, \texttt{min\_samples\_leaf} bằng 1, \texttt{max\_features} bằng \texttt{sqrt}, bootstrap bật, \texttt{random\_state} bằng 42. Cột số đi thẳng vào rừng. \texttt{Depth} được mã hóa one-hot. Cùng lát cắt, script còn huấn luyện hồi quy logistic (chuẩn hóa cột số, cùng cách mã hóa độ sâu, \texttt{max\_iter} 1000, seed 42) và một mốc lớp đa số của tập học. Lớp \textit{Không nuôi được} chiếm 64{,}5\% tập học nhưng chỉ còn 48{,}5\% tập kiểm tra. Độ chính xác của mốc lớp đa số trên tập kiểm tra vì vậy là 0{,}485. Macro-F1 của mốc này là 0{,}218. Hồi quy logistic đạt Accuracy 0{,}600 và Macro-F1 0{,}540. Random Forest mười một cột đạt Accuracy 0{,}776 và Macro-F1 0{,}753. Ứng dụng chỉ hiển thị importance và kết quả theo năm của rừng này.
 
 \subsection{Tệp train và test có sẵn cho hàu, cá giò}
 Hai loài không được xáo trộn lại. Mô hình học trên tệp train và được đo một lần trên tệp test. Chế độ bốn cảm biến dùng cùng cách chia, chỉ giữ bốn cột cảm biến. Tập kiểm tra cá giò còn một số dòng trùng; báo cáo giữ nguyên tệp đã được cung cấp, không xóa các dòng đó trước khi tính điểm.
@@ -342,9 +342,17 @@ arr/.style={-{Stealth[length=2mm]}, thick}]
 Giao diện có tám màn: tổng quan, nhập sensor, bổ sung dữ liệu, phân loại, dự báo ba tháng, lịch sử, hiệu năng mô hình, và giới thiệu. Màn phân loại của hàu và cá giò có hai chế độ. Chế độ bốn cảm biến gọi đồng thời bộ phân loại bốn cảm biến và ba mô hình ước lượng. Chế độ đủ chỉ tiêu chỉ phân loại.
 
 \section{Quy trình huấn luyện và đánh giá}
-Các script tái tạo nằm trong thư mục \texttt{scripts}. Thứ tự là huấn luyện bộ phân loại và bộ ước lượng hàu, cá giò; huấn luyện bộ phân loại bốn cảm biến; đánh giá dự báo Hong Kong. Mô hình Hong Kong temporal đã được lưu sẵn tại \texttt{models/saved/random\_forest\_hk\_temporal\_split.joblib}. Sản phẩm mới nằm trong \texttt{models/saved/product}. Báo cáo số nằm trong \texttt{reports/product\_models}, \texttt{reports/hk\_temporal\_split} và \texttt{reports/hk\_forecasting}.
+File \texttt{.joblib} không được đưa vào Git. Máy vừa clone cần chạy lại các script trong \texttt{scripts} trước khi mở ứng dụng. Lệnh tái lập mô hình Hong Kong là
 
-Kiểm thử tự động gồm kiểm tra route API, kiểm tra từ chối đầu vào sai lược đồ, kiểm tra dự báo ba tháng và kiểm tra các màn hình mở được. Bộ kiểm thử xác nhận mô hình hàu bốn cảm biến và ba bộ ước lượng được nạp cùng lúc.
+\begin{verbatim}
+python scripts/train_hk_temporal.py
+\end{verbatim}
+
+Script đọc \texttt{data/raw/hk/HK-dataset-final.csv}, kiểm tra nhãn khớp ngưỡng \texttt{Final\_Score}, học rừng với seed và siêu tham số đã khóa, rồi ghi \texttt{models/saved/random\_forest\_hk\_temporal\_split.joblib}. Cùng lúc nó ghi vào \texttt{reports/hk\_temporal\_split} ma trận nhầm lẫn, chỉ số theo lớp, so sánh với lớp đa số và hồi quy logistic, độ quan trọng, kết quả theo năm, kết quả gộp theo mẫu, và \texttt{training\_summary.json}. Rừng có thêm chín cột trầm tích chỉ xuất hiện trong bảng so sánh, không được ghi thành model.
+
+Hai lệnh tiếp theo tạo bộ hàu, cá giò và bộ bốn cảm biến trong \texttt{models/saved/product}. \texttt{python scripts/evaluate\_hk\_forecasting.py} chọn quy tắc dự báo trên các mốc 2018--2020, đo kỳ 2021--2024, và thêm mốc trung bình theo trạm cùng MAE từng trạm. Mốc trung bình theo trạm không được phép thắng vòng chọn quy tắc. \texttt{requirements.txt} chỉ giữ thư viện để chạy ứng dụng và để huấn luyện. Notebook cùng các gói vẽ biểu đồ nằm ở \texttt{requirements-dev.txt}.
+
+Kiểm thử tự động gồm route API, từ chối đầu vào sai lược đồ, luật pH và giá trị âm trong \texttt{validate\_measurement}, ngưỡng nhãn Hong Kong, dự báo ba tháng và việc các màn hình mở được. Một test nạp bộ phân loại hàu bốn cảm biến cùng ba bộ ước lượng. Test đó cần các file \texttt{.joblib} đã được script sinh ra trên máy đang chạy.
 
 \section{Hợp đồng dữ liệu khi suy luận}
 Mỗi request phân loại phải đủ đặc trưng, đúng tên cột và không có cột thừa. Độ sâu Hong Kong chỉ nhận ba chuỗi đã nêu. pH phải nằm trong khoảng $(0,14]$. Giá trị âm của đặc trưng khác chỉ được nhận khi vẫn không thấp hơn cận dưới của khoảng huấn luyện đã công bố, như nhiễu đo rất nhỏ của Pb và NH3 trên bộ hàu. Giá trị số ngoài khoảng huấn luyện nhưng vẫn hợp lệ về vật lý được chạy và kèm cảnh báo, không bị âm thầm sửa.
@@ -355,7 +363,7 @@ Cùng một lần đo, cùng trạm, cùng thời điểm và cùng loài đư�
 \chapter{ĐÁNH GIÁ KẾT QUẢ}
 \section{Phân loại Hong Kong trên các năm 2020--2024}
 \subsection{Chỉ số tổng hợp}
-Trên 13{,}424 quan sát kiểm tra, mô hình đạt Accuracy $0{,}784$, Precision macro $0{,}771$, Recall macro $0{,}800$ và Macro-F1 $0{,}768$. Bảng~\ref{tab:hk-class} tách theo lớp. Lớp \textit{Không nuôi được} có precision cao ($0{,}960$) nhưng recall chỉ $0{,}659$: nhiều mẫu lớp này bị chuyển sang \textit{Trung tính}. Lớp \textit{Nuôi được} có ít mẫu nhất trên tập kiểm tra (1{,}028) và có F1 thấp nhất ($0{,}725$).
+Trên 13{,}424 quan sát kiểm tra, rừng mười một cột đạt Accuracy $0{,}776$, Precision macro $0{,}744$, Recall macro $0{,}770$ và Macro-F1 $0{,}753$. So với Accuracy $0{,}485$ của lớp đa số và Macro-F1 $0{,}540$ của hồi quy logistic, mức này là một cải thiện rõ trên cùng lát cắt. Bảng~\ref{tab:hk-class} tách theo lớp. Lớp \textit{Không nuôi được} có precision $0{,}864$ nhưng recall chỉ $0{,}729$. Lớp \textit{Nuôi được} có ít mẫu nhất trên tập kiểm tra (1{,}028) và có F1 thấp nhất ($0{,}692$).
 
 \begin{table}[H]
 \centering
@@ -365,15 +373,15 @@ Trên 13{,}424 quan sát kiểm tra, mô hình đạt Accuracy $0{,}784$, Precis
 \toprule
 \textbf{Lớp} & \textbf{Số mẫu} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} \\
 \midrule
-Không nuôi được & 6{,}515 & 0{,}960 & 0{,}659 & 0{,}781 \\
-Trung tính       & 5{,}881 & 0{,}705 & 0{,}917 & 0{,}797 \\
-Nuôi được        & 1{,}028 & 0{,}648 & 0{,}823 & 0{,}725 \\
+Không nuôi được & 6{,}515 & 0{,}864 & 0{,}729 & 0{,}791 \\
+Trung tính       & 5{,}881 & 0{,}727 & 0{,}832 & 0{,}776 \\
+Nuôi được        & 1{,}028 & 0{,}642 & 0{,}749 & 0{,}692 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \subsection{Ma trận nhầm lẫn}
-Bảng~\ref{tab:hk-cm} cho thấy đường chéo vẫn là ô lớn nhất của mỗi hàng, nhưng 2{,}078 mẫu \textit{Không nuôi được} bị dự đoán \textit{Trung tính} và 316 mẫu \textit{Trung tính} bị dự đoán \textit{Nuôi được}. Nhầm giữa \textit{Không nuôi được} và \textit{Nuôi được} ít hơn: chỉ 143 mẫu theo chiều thứ nhất và 7 mẫu theo chiều ngược lại.
+Bảng~\ref{tab:hk-cm} cho thấy đường chéo vẫn là ô lớn nhất của mỗi hàng, nhưng 1{,}634 mẫu \textit{Không nuôi được} bị dự đoán \textit{Trung tính} và 133 mẫu bị dự đoán \textit{Nuôi được}. Với bài toán khuyến nghị nuôi trồng, chiều này nguy hiểm hơn chiều ngược lại: nước xấu bị đọc thành nước có thể dùng. 692 mẫu \textit{Trung tính} bị gọi \textit{Không nuôi được} là cảnh báo thừa, còn 1{,}767 mẫu nước xấu bị bỏ sót là khuyến nghị thiếu an toàn. Một phần của lệch này nằm ở phân bố. Lớp xấu chiếm 64{,}5\% tập học và 48{,}5\% tập kiểm tra, nên rừng học trên một thế giới xấu hơn thế giới nó phải dự đoán. Script không bật \texttt{class\_weight}. Thêm trọng số có thể kéo recall của lớp xấu lên, và phải được đo lại trên cùng lát cắt trước khi đổi model đang chạy.
 
 \begin{table}[H]
 \centering
@@ -383,18 +391,20 @@ Bảng~\ref{tab:hk-cm} cho thấy đường chéo vẫn là ô lớn nhất củ
 \toprule
 \textbf{Nhãn thật} & \textbf{Không nuôi được} & \textbf{Trung tính} & \textbf{Nuôi được} \\
 \midrule
-Không nuôi được & 4{,}294 & 2{,}078 & 143 \\
-Trung tính      & 174   & 5{,}391 & 316 \\
-Nuôi được       & 7     & 175   & 846 \\
+Không nuôi được & 4{,}748 & 1{,}634 & 133 \\
+Trung tính      & 692   & 4{,}893 & 296 \\
+Nuôi được       & 55    & 203   & 770 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \subsection{Diễn biến theo năm}
-Macro-F1 theo năm kiểm tra là 0{,}699 (2020), 0{,}732 (2021), 0{,}854 (2022), 0{,}801 (2023) và 0{,}736 (2024). Năm 2022 cao hơn hẳn; năm 2024 tụt xuống, cùng lúc recall của lớp \textit{Nuôi được} giảm còn 0{,}631 và recall của lớp \textit{Không nuôi được} còn 0{,}635. Kết quả một năm không nên được lấy làm mức ổn định của toàn bộ giai đoạn sau huấn luyện.
+Macro-F1 theo năm kiểm tra là 0{,}699 (2020), 0{,}748 (2021), 0{,}829 (2022), 0{,}778 (2023) và 0{,}700 (2024). Năm 2022 cao hơn hẳn. Năm 2024 tụt xuống, cùng lúc recall của lớp \textit{Nuôi được} còn 0{,}544 và recall của lớp \textit{Không nuôi được} còn 0{,}674. Kết quả một năm không nên được lấy làm mức ổn định của toàn bộ giai đoạn sau huấn luyện.
+
+Vì nhiều tầng của cùng một mẫu gần như trùng nhau, script còn chấm điểm theo mẫu. Mỗi mẫu kiểm tra lấy nhãn thật và nhãn dự đoán bằng phiếu đa số của các tầng. Trên 4{,}746 mẫu của giai đoạn 2020--2024, Accuracy là 0{,}776 và Macro-F1 là 0{,}747. Điểm theo dòng và điểm theo mẫu vì vậy cùng mức, không phải một mức bị thổi lên chỉ vì đếm lặp ba tầng.
 
 \section{Đặc trưng quyết định của mô hình Hong Kong}
-Bảng~\ref{tab:imp} là độ quan trọng tạp chất của rừng temporal, đã cộng các cột mã hóa của \texttt{Depth}. Nhiệt độ, độ trong Secchi, oxy hòa tan và coliform phân chiếm khoảng 67\% tổng độ quan trọng. Độ sâu tầng nước chỉ chiếm 1{,}6\%. Bảng này mô tả mô hình đang chạy, không phải một rừng huấn luyện ở giao thức khác.
+Bảng~\ref{tab:imp} là độ quan trọng tạp chất của rừng temporal vừa huấn luyện, đã cộng các cột mã hóa của \texttt{Depth}. Nhiệt độ, độ trong Secchi, coliform phân và oxy hòa tan chiếm khoảng 62{,}5\% tổng độ quan trọng. Độ sâu tầng nước chiếm 2{,}0\%. Bảng này mô tả đúng model mà API nạp.
 
 \begin{table}[H]
 \centering
@@ -404,17 +414,17 @@ Bảng~\ref{tab:imp} là độ quan trọng tạp chất của rừng temporal, 
 \toprule
 \textbf{Đặc trưng} & \textbf{Importance} \\
 \midrule
-Temperature ($^{\circ}$C) & 0{,}235 \\
-Secchi Disc Depth (M) & 0{,}166 \\
-Dissolved Oxygen (mg/L) & 0{,}148 \\
-Faecal Coliforms (cfu/100mL) & 0{,}123 \\
-Orthophosphate Phosphorus (mg/L) & 0{,}077 \\
-Salinity (psu) & 0{,}061 \\
-Suspended Solids (mg/L) & 0{,}057 \\
-5-day Biochemical Oxygen Demand (mg/L) & 0{,}039 \\
-pH & 0{,}039 \\
-Unionised Ammonia (mg/L) & 0{,}039 \\
-Depth & 0{,}016 \\
+Temperature ($^{\circ}$C) & 0{,}210 \\
+Secchi Disc Depth (M) & 0{,}159 \\
+Faecal Coliforms (cfu/100mL) & 0{,}129 \\
+Dissolved Oxygen (mg/L) & 0{,}127 \\
+Salinity (psu) & 0{,}078 \\
+Orthophosphate Phosphorus (mg/L) & 0{,}076 \\
+Suspended Solids (mg/L) & 0{,}064 \\
+5-day Biochemical Oxygen Demand (mg/L) & 0{,}049 \\
+Unionised Ammonia (mg/L) & 0{,}044 \\
+pH & 0{,}044 \\
+Depth & 0{,}020 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -460,7 +470,7 @@ Cá giò & Phosphat & 0{,}174 & 0{,}232 & 0{,}183 \\
 \end{table}
 
 \section{Dự báo một đến ba tháng}
-Nhiệt độ và độ mặn là hai chỉ tiêu mà quy tắc cùng tháng năm trước cho $R^2$ dương trên toàn bộ ba tầm dự báo. Nhiệt độ tầm một tháng đạt $R^2=0{,}669$ và MAE $1{,}67\,^{\circ}\mathrm{C}$. Độ mặn tầm một tháng đạt $R^2=0{,}528$ và MAE $1{,}75$ psu. Các chỉ tiêu còn lại có $R^2$ âm. pH tầm ba tháng xuống tới $R^2=-0{,}941$. Ứng dụng trả kèm cảnh báo cho từng tầm có $R^2$ âm và nhắc rằng lịch sử kết thúc năm 2024.
+$R^2$ ở Bảng~\ref{tab:forecast} được gộp trên 94 trạm. Khác biệt giữa các trạm có thể thổi chỉ số này lên dù quy tắc dự báo không học được dao động trong từng trạm. Mốc so sánh là trung bình lịch sử của đúng trạm đó, tính trên các tháng đã quan sát đến mốc dự báo. Mốc này không tham gia vòng chọn quy tắc. MAE trung vị theo trạm cho thấy sai số điển hình của một trạm, không bị một vài trạm kéo lệch.
 
 \begin{table}[H]
 \centering
@@ -480,26 +490,51 @@ pH & $-0{,}136$ & $-0{,}868$ & $-0{,}941$ & last value \\
 \end{tabular}
 \end{table}
 
-\section{Nhận xét}
-Kết quả Hong Kong là phần đứng được trên dữ liệu quan trắc thật: Macro-F1 0{,}768 khi dự đoán các năm sau năm học, với nhầm lẫn chủ yếu giữa hai lớp kề nhau. Độ quan trọng tập trung vào nhiệt độ, độ trong, oxy và coliform, phù hợp với các đại lượng thường được theo dõi trong nuôi trồng, nhưng importance của rừng không chứng minh quan hệ nhân quả.
+Nhiệt độ tầm một tháng đạt $R^2=0{,}669$ và MAE $1{,}67\,^{\circ}\mathrm{C}$. Mốc trung bình theo trạm trên cùng các điểm có $R^2=-0{,}064$ và MAE $3{,}27\,^{\circ}\mathrm{C}$. MAE trung vị của 94 trạm là $1{,}68\,^{\circ}\mathrm{C}$. $R^2$ gộp của nhiệt độ vì vậy không phải hệ quả của việc các trạm khác nhau. Độ mặn tầm một tháng có $R^2=0{,}528$, nhưng mốc trung bình theo trạm đã đạt $R^2=0{,}482$ và MAE $1{,}94$ psu, sát MAE $1{,}75$ psu của quy tắc mùa. Phần lớn điểm gộp của độ mặn là khác biệt giữa các trạm. Quy tắc mùa chỉ hơn trung bình riêng của trạm một khoảng nhỏ.
 
-Kết quả hàu và cá giò cần được viết đúng phạm vi. Chế độ đủ chỉ tiêu gần như tái tạo nhãn của bộ tăng cường. Chế độ bốn cảm biến trung thực hơn về độ khó và vẫn chỉ là điểm trên cùng kiểu dữ liệu đó. Ước lượng thắng mốc trung vị trên cả sáu đích, đồng thời sai số tuyệt đối của TSS và BOD5 còn lớn. Dự báo chỉ thực sự có tín hiệu mùa với nhiệt độ và độ mặn; bốn chỉ tiêu kia chưa nên dùng như một kế hoạch vận hành.
+Chất rắn lơ lửng đi theo hướng ngược lại. Quy tắc được chọn có $R^2=-0{,}087$ và MAE $3{,}40$ mg/L ở tầm một tháng, trong khi trung bình theo trạm đạt $R^2=0{,}129$ và MAE $2{,}86$ mg/L. Cửa sổ 2018--2020 đã chọn quy tắc mùa; các năm 2021--2024 không còn ủng hộ lựa chọn đó. Oxy hòa tan, amoniac và pH giữ $R^2$ âm. Trung bình theo trạm không kéo ba chỉ tiêu này lên một mức dùng được: amoniac còn tệ hơn nhiều ($R^2=-2{,}54$) vì chuỗi bị một giá trị lặp chi phối. pH tầm ba tháng xuống tới $R^2=-0{,}941$. Ứng dụng trả kèm cảnh báo cho từng tầm có $R^2$ âm và nhắc rằng lịch sử kết thúc năm 2024.
+
+\begin{table}[H]
+\centering
+\caption{Tầm một tháng, 2021--2024: quy tắc đã chọn so với trung bình theo trạm}
+\label{tab:forecast-station}
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Chỉ tiêu} & \textbf{$R^2$ chọn} & \textbf{$R^2$ TB trạm} & \textbf{MAE chọn} & \textbf{MAE TB trạm} & \textbf{MAE trung vị trạm} \\
+\midrule
+Temperature ($^{\circ}$C) & 0{,}669 & $-0{,}064$ & 1{,}67 & 3{,}27 & 1{,}68 \\
+Salinity (psu) & 0{,}528 & 0{,}482 & 1{,}75 & 1{,}94 & 1{,}64 \\
+Dissolved oxygen & $-0{,}258$ & $-0{,}117$ & 1{,}05 & 1{,}05 & 1{,}04 \\
+Suspended solids & $-0{,}087$ & 0{,}129 & 3{,}40 & 2{,}86 & 3{,}12 \\
+Unionised ammonia & $-0{,}086$ & $-2{,}54$ & 0{,}0015 & 0{,}0032 & 0{,}0012 \\
+pH & $-0{,}136$ & $-0{,}654$ & 0{,}253 & 0{,}329 & 0{,}248 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Nhận xét}
+Kết quả Hong Kong đứng trên số đo quan trắc, với nhãn là ngưỡng của \texttt{Final\_Score}. Macro-F1 0{,}753 khi dự đoán các năm sau năm học, cao hơn lớp đa số và hồi quy logistic trên cùng lát cắt. Nhầm lớn nhất vẫn là nước \textit{Không nuôi được} bị gọi \textit{Trung tính}. Thêm chín cột trầm tích, vốn nằm trong công thức điểm nhưng không có trong API, đẩy Macro-F1 lên 0{,}889 trên cùng các dòng. Độ quan trọng tập trung vào nhiệt độ, độ trong, coliform và oxy, nhưng importance của rừng không chứng minh quan hệ nhân quả.
+
+Kết quả hàu và cá giò cần được viết đúng phạm vi. Chế độ đủ chỉ tiêu gần như tái tạo nhãn của bộ tăng cường. Chế độ bốn cảm biến trung thực hơn về độ khó và vẫn chỉ là điểm trên cùng kiểu dữ liệu đó. Ước lượng thắng mốc trung vị trên cả sáu đích, đồng thời sai số tuyệt đối của TSS và BOD5 còn lớn. Dự báo chỉ có tín hiệu mùa rõ với nhiệt độ, vì quy tắc mùa thắng trung bình riêng của từng trạm. Độ mặn có $R^2$ gộp dương chủ yếu vì các trạm khác nhau. Chất rắn lơ lửng, oxy, amoniac và pH chưa nên dùng như một kế hoạch vận hành.
 
 % ==================== KẾT LUẬN ====================
 \chapter*{KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN}
 \addcontentsline{toc}{chapter}{KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN}
-Đề tài đã đóng gói một quy trình giám sát cục bộ cho ba nguồn dữ liệu tách biệt. Với Hong Kong, Random Forest học đến hết năm 2019 và đạt Accuracy 0{,}784, Macro-F1 0{,}768 trên 13{,}424 quan sát của giai đoạn 2020--2024. Với hàu và cá giò, hệ thống giữ hai mức sử dụng: bốn cảm biến để sàng lọc sơ bộ, và đủ chỉ tiêu khi người dùng đã có các phép đo còn lại. Giá trị ước lượng được lưu riêng khỏi số đo gốc. Dự báo ba tháng chọn quy tắc theo từng chỉ tiêu sau kiểm định, và công bố $R^2$ âm thay vì chỉ trả về một con số điểm.
+Đề tài đã đóng gói một quy trình giám sát cục bộ cho ba nguồn dữ liệu tách biệt. Với Hong Kong, Random Forest học đến hết năm 2019, seed 42, 200 cây, và đạt Accuracy 0{,}776, Macro-F1 0{,}753 trên 13{,}424 quan sát của giai đoạn 2020--2024. Nhãn là ngưỡng của \texttt{Final\_Score}. Mốc lớp đa số trên cùng tập kiểm tra chỉ đạt Accuracy 0{,}485. Với hàu và cá giò, hệ thống giữ hai mức sử dụng: bốn cảm biến để sàng lọc sơ bộ, và đủ chỉ tiêu khi người dùng đã có các phép đo còn lại. Giá trị ước lượng được lưu riêng khỏi số đo gốc. Dự báo ba tháng chọn quy tắc theo từng chỉ tiêu sau kiểm định, và công bố $R^2$ âm thay vì chỉ trả về một con số điểm.
 
 Những giới hạn cần giữ khi đọc kết quả:
 \begin{itemize}
-\item Bộ hàu và cá giò là dữ liệu tăng cường theo luật. Macro-F1 xấp xỉ 0{,}999 không phải độ chính xác hiện trường.
+\item Nhãn Hong Kong là ngưỡng của \texttt{Final\_Score}. Mô hình mười một cột nước không thấy chín cột trầm tích của công thức điểm. Macro-F1 0{,}753 vì vậy không phải trần của chính bài toán phân loại khi đã có đủ đầu vào của công thức.
+\item Lớp \textit{Không nuôi được} bị bỏ sót nhiều hơn bị báo động nhầm. 1{,}634 mẫu xấu trên tập kiểm tra bị gọi \textit{Trung tính}. Tỷ lệ lớp xấu giảm từ 64{,}5\% ở tập học xuống 48{,}5\% ở tập kiểm tra.
+\item Các tầng nước của cùng một mẫu không độc lập. Secchi trùng nhau giữa các tầng ở mọi mẫu. Điểm gộp theo mẫu vẫn ở Macro-F1 0{,}747.
+\item Bộ hàu và cá giò là dữ liệu tăng cường theo luật. Macro-F1 xấp xỉ 0{,}999 không phải độ chính xác hiện trường. Tập kiểm tra cá giò còn 14 dòng trùng và được giữ nguyên.
 \item Sáu mô hình ước lượng chưa được kiểm chứng bằng cảm biến ngoài thực địa. $R^2$ nằm trong khoảng 0{,}181--0{,}360.
-\item Dự báo không có khoảng tin cậy. Oxy hòa tan, chất rắn lơ lửng, amoniac và pH có $R^2$ âm trên kỳ 2021--2024.
+\item Dự báo không có khoảng tin cậy. $R^2$ gộp của độ mặn gần với mốc trung bình theo trạm. Chất rắn lơ lửng trên kỳ 2021--2024 thua chính mốc đó. Oxy hòa tan, amoniac và pH có $R^2$ âm.
 \item Chuỗi Hong Kong dừng năm 2024. Mọi dự báo hiện là bước tiếp theo của lịch sử, không phải quan trắc hiện tại.
 \item Độ quan trọng đặc trưng là đại lượng toàn cục của rừng ngẫu nhiên, chưa giải thích từng lần dự đoán.
 \end{itemize}
 
-Hướng phát triển gắn với các giới hạn đó. Hướng thứ nhất là thu một tập đo hiện trường cho hàu và cá giò, rồi đánh giá lại cả bộ phân loại bốn cảm biến lẫn bộ ước lượng trên tập này. Hướng thứ hai là bổ sung khoảng dự báo cho nhiệt độ và độ mặn, hai chỉ tiêu đang có $R^2$ dương, và ngừng trình bày như một dự báo tin cậy đối với các chỉ tiêu có $R^2$ âm. Hướng thứ ba là giải thích cục bộ cho từng lần phân loại Hong Kong, bên cạnh bảng importance toàn cục đã có. Hướng thứ tư là theo dõi trôi phân bố theo năm, vì Macro-F1 năm 2024 đã thấp hơn năm 2022 khoảng 0{,}12.
+Hướng phát triển gắn với các giới hạn đó. Hướng thứ nhất là thu một tập đo hiện trường cho hàu và cá giò, rồi đánh giá lại cả bộ phân loại bốn cảm biến lẫn bộ ước lượng trên tập này. Hướng thứ hai là bổ sung khoảng dự báo cho nhiệt độ, chỉ tiêu mà quy tắc mùa thắng trung bình theo trạm, và ngừng trình bày như một dự báo tin cậy đối với độ mặn, chất rắn lơ lửng, oxy, amoniac và pH. Hướng thứ ba là giải thích cục bộ cho từng lần phân loại Hong Kong, bên cạnh bảng importance toàn cục đã có. Hướng thứ tư là theo dõi trôi phân bố theo năm, vì Macro-F1 năm 2024 (0{,}700) thấp hơn năm 2022 (0{,}829). Hướng thứ năm là quyết định có đưa cột trầm tích vào lược đồ API hay không. Nếu có, hợp đồng đầu vào và màn nhập liệu phải đổi cùng model, và lỗi bỏ sót lớp xấu phải được đo lại.
 
 \begin{thebibliography}{99}
 \bibitem{breiman2001}

@@ -11,16 +11,11 @@ import joblib
 import numpy as np
 
 from backend.app.core.config import MODEL_DIR, PRODUCT_MODEL_DIR, ROOT
+from src.data.hk_schema import WATER_FEATURES as HK_FEATURES
 from src.forecasting.hk_monthly import FORECAST_FEATURES
 
 logger = logging.getLogger(__name__)
 
-HK_FEATURES = [
-    "Unionised Ammonia (mg/L)", "Temperature (°C)", "Suspended Solids (mg/L)",
-    "Secchi Disc Depth (M)", "Salinity (psu)", "pH",
-    "Orthophosphate Phosphorus (mg/L)", "Faecal Coliforms (cfu/100mL)",
-    "Dissolved Oxygen (mg/L)", "5-day Biochemical Oxygen Demand (mg/L)", "Depth",
-]
 HK_CLASSIFIER_KEY = "hk_random_forest_temporal_v1"
 
 
@@ -80,7 +75,7 @@ class ModelRegistry:
                 "model_id": HK_CLASSIFIER_KEY,
                 "features": HK_FEATURES,
                 "labels": [str(label) for label in model.classes_],
-                "provenance": "HK monitoring data, trained through 2019; held-out period was 2020-2024",
+                "provenance": "Rows through 2019. Evaluation_Label is the Final_Score threshold (<0.6 / 0.6-0.8 / >=0.8), not an expert label. Final_Score is excluded. Temporal test 2020-2024.",
                 "source": "data/raw/hk/HK-dataset-final.csv",
                 "feature_ranges": {},
             }

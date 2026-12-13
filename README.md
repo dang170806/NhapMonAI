@@ -13,6 +13,8 @@ Mở PowerShell tại thư mục dự án:
 if (-not (Test-Path .\venv\Scripts\python.exe)) { py -3.13 -m venv .\venv }
 .\venv\Scripts\python.exe -m pip install --upgrade pip
 .\venv\Scripts\python.exe -m pip install -r requirements.txt
+# Notebook và thư viện vẽ biểu đồ, không cần để chạy ứng dụng:
+# .\venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 powershell -ExecutionPolicy Bypass -File .\scripts\start_product.ps1
 ```
 
@@ -104,7 +106,7 @@ Ví dụ yêu cầu classification (dùng **tất cả** feature do `/api/v1/mod
 
 ### HK
 
-Dataset gốc: `data/raw/hk/HK-dataset-final.csv`; 96.094 quan sát, 94 trạm nước, 1986–2024. API nạp model temporal tại `models/saved/random_forest_hk_temporal_split.joblib`, train đến hết 2019. File này nằm trên máy chạy ứng dụng, không nằm trong Git. Màn hiệu năng đọc importance và kết quả theo năm của đúng model này. `Final_Score` và `Sample No` không nằm trong feature. Lịch sử đầy đủ nằm trong CSV; lần khởi tạo database chỉ seed danh sách trạm và model metadata, không nhân bản 96 nghìn hàng vào PostgreSQL.
+Dataset gốc: `data/raw/hk/HK-dataset-final.csv`; 96.094 quan sát, 94 trạm nước, 1986–2024. `Evaluation_Label` được suy ra hoàn toàn từ `Final_Score`: dưới 0,6 là Không nuôi được, từ 0,6 đến dưới 0,8 là Trung tính, từ 0,8 trở lên là Nuôi được. Vì vậy `Final_Score` và `Sample No` không nằm trong feature. API nạp model temporal tại `models/saved/random_forest_hk_temporal_split.joblib`, train đến hết 2019 bằng `scripts/train_hk_temporal.py`. File `.joblib` nằm trên máy chạy ứng dụng, không nằm trong Git. Màn hiệu năng đọc importance và kết quả theo năm của đúng model này. Lịch sử đầy đủ nằm trong CSV; lần khởi tạo database chỉ seed danh sách trạm và model metadata, không nhân bản 96 nghìn hàng vào PostgreSQL.
 
 ### Oyster và Cobia
 
@@ -126,11 +128,14 @@ Dữ liệu được gom median theo trạm/tháng; không tạo số đo cho th
 ## Tái tạo và báo cáo
 
 ```powershell
+.\venv\Scripts\python.exe scripts/train_hk_temporal.py
 .\venv\Scripts\python.exe scripts/train_product_models.py
 .\venv\Scripts\python.exe scripts/train_sensor_classifiers.py
 .\venv\Scripts\python.exe scripts/evaluate_hk_forecasting.py
 .\venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
+
+`scripts/train_hk_temporal.py` là cách tái lập mô hình Hong Kong sau khi clone. Seed là 42, rừng có 200 cây, `max_features=sqrt`. Script ghi model vào `models/saved/random_forest_hk_temporal_split.joblib` và các CSV trong `reports/hk_temporal_split/`. Nhãn `Evaluation_Label` là ngưỡng của `Final_Score` (`<0.6`, `0.6–0.8`, `≥0.8`), không phải nhãn chuyên gia gán tay. `Final_Score` không được đưa vào model.
 
 Model sản phẩm nằm trong `models/saved/product/` trên máy local; kết quả model ở `reports/product_models/`; forecast ở `reports/hk_forecasting/`. Model HK đang phục vụ là bản temporal split trong `models/saved/`. Git theo dõi manifest JSON, không theo dõi file `.joblib`.
 
@@ -153,6 +158,6 @@ models/saved/         Model .joblib local và manifest JSON
 reports/              CSV metrics mà màn hiệu năng và cảnh báo dự báo đọc
 scripts/              Train/evaluate, start/stop Windows
 src/forecasting/      Dự báo tháng cho trạm HK, được API gọi
-src/data/cleaning.py  Script làm sạch CSV cục bộ; API không import file này
-tests/                Unit/API schema smoke checks
+src/data/hk_schema.py Ngưỡng nhãn Hong Kong và danh sách cột dùng chung
+tests/                Kiểm tra API, luật nhãn và luật từ chối đầu vào
 ```

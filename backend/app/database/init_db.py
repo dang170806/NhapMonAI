@@ -78,7 +78,7 @@ def initialize_database() -> None:
             model_rows.append({
                 "model_key": HK_CLASSIFIER_KEY, "task": "classification", "species": "hk",
                 "artifact_path": hk_model.as_posix(), "metrics": {},
-                "provenance": "HK monitoring data, trained through 2019; temporal test 2020-2024",
+                "provenance": "Rows through 2019. Evaluation_Label is the Final_Score threshold (<0.6 / 0.6-0.8 / >=0.8), not an expert label. Final_Score is excluded. Temporal test 2020-2024.",
             })
         model_rows.append({
             "model_key": FORECAST_MODEL_VERSION, "task": "forecast", "species": "hk",

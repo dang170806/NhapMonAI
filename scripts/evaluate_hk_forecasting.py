@@ -59,9 +59,14 @@ def predictions_for_period(monthly: pd.DataFrame, origin_start: pd.Period, origi
                     seasonal_value = float(series.loc[seasonal_actual_month])
                 else:
                     seasonal_value = last_value
+                history = series.loc[series.index <= origin]
+                station_mean = float(history.mean()) if not history.empty else np.nan
+                if pd.isna(station_mean):
+                    continue
                 rows.extend([
                     {"Station": station, "Feature": feature, "Target_Month": str(target_month), "Origin_Month": str(origin), "Horizon_Months": horizon, "Method": "last_value", "Actual": float(actual), "Predicted": last_value},
                     {"Station": station, "Feature": feature, "Target_Month": str(target_month), "Origin_Month": str(origin), "Horizon_Months": horizon, "Method": "seasonal_naive", "Actual": float(actual), "Predicted": seasonal_value},
+                    {"Station": station, "Feature": feature, "Target_Month": str(target_month), "Origin_Month": str(origin), "Horizon_Months": horizon, "Method": "station_mean", "Actual": float(actual), "Predicted": station_mean},
                 ])
     return pd.DataFrame(rows)
 
@@ -102,6 +107,9 @@ def main() -> None:
             candidates = validation_summary[(validation_summary.Feature == feature) & (validation_summary.Horizon_Months == horizon)]
             if candidates.empty:
                 continue
+            candidates = candidates[candidates.Method != "station_mean"]
+            if candidates.empty:
+                continue
             winner = candidates.sort_values(["MAE", "RMSE"]).iloc[0]
             selections.append({
                 "feature": feature,
@@ -126,6 +134,66 @@ def main() -> None:
     validation_summary.to_csv(REPORT_DIR / "validation_metrics.csv", index=False, encoding="utf-8-sig")
     test_summary.to_csv(REPORT_DIR / "final_test_metrics.csv", index=False, encoding="utf-8-sig")
     pd.concat([validation_summary, test_summary], ignore_index=True).to_csv(REPORT_DIR / "forecast_metrics.csv", index=False, encoding="utf-8-sig")
+    selected_rows = []
+    station_rows = []
+    for item in selections:
+        selected = test_summary[
+            (test_summary.Feature == item["feature"])
+            & (test_summary.Horizon_Months == item["horizon_months"])
+            & (test_summary.Method == item["selected_method"])
+        ]
+        baseline = test_summary[
+            (test_summary.Feature == item["feature"])
+            & (test_summary.Horizon_Months == item["horizon_months"])
+            & (test_summary.Method == "station_mean")
+        ]
+        if selected.empty:
+            continue
+        chosen = selected.iloc[0]
+        selected_rows.append({
+            "Split": chosen.Split,
+            "Feature": item["feature"],
+            "Horizon_Months": item["horizon_months"],
+            "Observations": int(chosen.Observations),
+            "Stations": int(chosen.Stations),
+            "MAE": float(chosen.MAE),
+            "RMSE": float(chosen.RMSE),
+            "R2": float(chosen.R2),
+            "sMAPE_Percent": float(chosen.sMAPE_Percent),
+            "Selected_Method": item["selected_method"],
+            "Validation_MAE": item["validation_mae"],
+            "Station_Mean_Baseline_R2": float(baseline.iloc[0].R2) if not baseline.empty else np.nan,
+            "Station_Mean_Baseline_MAE": float(baseline.iloc[0].MAE) if not baseline.empty else np.nan,
+        })
+        subset = test[
+            (test.Feature == item["feature"])
+            & (test.Horizon_Months == item["horizon_months"])
+            & (test.Method == item["selected_method"])
+        ]
+        for station, group in subset.groupby("Station"):
+            station_rows.append({
+                "Feature": item["feature"],
+                "Horizon_Months": item["horizon_months"],
+                "Method": item["selected_method"],
+                "Station": station,
+                "Observations": int(len(group)),
+                "MAE": float(mean_absolute_error(group.Actual, group.Predicted)),
+            })
+    selected_frame = pd.DataFrame(selected_rows)
+    station_frame = pd.DataFrame(station_rows)
+    selected_frame.to_csv(REPORT_DIR / "selected_final_test_metrics.csv", index=False, encoding="utf-8-sig")
+    if not station_frame.empty:
+        station_summary = (
+            station_frame.groupby(["Feature", "Horizon_Months", "Method"], as_index=False)
+            .agg(Median_Station_MAE=("MAE", "median"), Mean_Station_MAE=("MAE", "mean"), Stations=("Station", "nunique"))
+        )
+        station_summary = station_summary.merge(
+            selected_frame[["Feature", "Horizon_Months", "R2", "Station_Mean_Baseline_R2", "MAE"]],
+            on=["Feature", "Horizon_Months"],
+            how="left",
+        )
+        station_frame.to_csv(REPORT_DIR / "station_mae.csv", index=False, encoding="utf-8-sig")
+        station_summary.to_csv(REPORT_DIR / "station_mae_summary.csv", index=False, encoding="utf-8-sig")
     Path(MODEL_DIR / "hk_forecast_manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
     print("Selected methods by validation MAE:")
     print(pd.DataFrame(selections).to_string(index=False))
